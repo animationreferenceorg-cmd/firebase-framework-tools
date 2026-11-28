@@ -220,284 +220,283 @@ export function ImmersiveHomeHeader({
 
       <div className="relative z-10 mx-auto flex min-h-[100svh] w-full max-w-[1640px] flex-col justify-center px-6 pb-32 pt-32 sm:px-10 md:px-14 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <motion.div
-          className="lg:col-span-7 max-w-3xl"
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="mb-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-violet-200/80">
-            <span className="flex items-center gap-2">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+          <motion.div
+            className="lg:col-span-7 max-w-3xl"
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <div className="mb-5 flex flex-wrap items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-violet-200/80">
+              <span className="flex items-center gap-2">
+                <span className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-60" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+                Global Reference Hub • Live Search across Web Sources
               </span>
-              Global Reference Hub • Live Search across Web Sources
-            </span>
-            {totalVideos > 0 && <span className="text-white/45">Millions of cuts & models</span>}
-          </div>
-
-          <h1 className="max-w-3xl font-display text-5xl font-black leading-[0.9] tracking-[-0.055em] text-white sm:text-6xl md:text-7xl lg:text-[5.6rem]">
-            Find the motion.
-            <span className="block bg-gradient-to-r from-violet-300 via-fuchsia-200 to-amber-200 bg-clip-text text-transparent">
-              Build the shot.
-            </span>
-          </h1>
-
-          <p className="mt-6 max-w-xl text-base font-medium leading-relaxed text-white/70 sm:text-lg">
-            The central animation hub drawing in live turnarounds from ArtStation, pins from Pinterest, interactive 3D models from Sketchfab, and hand-drawn 2D animation cuts.
-          </p>
-
-          <div className="mt-8 max-w-2xl relative z-40">
-            <div className="relative overflow-hidden rounded-2xl bg-black/45 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.9)] backdrop-blur-2xl focus-within:bg-black/60 border border-white/10 focus-within:border-violet-500/50 transition-all">
-              <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-violet-200" />
-              <input
-                ref={(node) => {
-                  searchInputRef.current = node;
-                }}
-                value={searchQuery}
-                onFocus={() => {
-                  if (searchQuery.trim().length >= 2) setIsDropdownOpen(true);
-                }}
-                onChange={(event) => {
-                  onSearchChange(event.target.value);
-                  if (event.target.value.trim().length >= 2) {
-                    setIsDropdownOpen(true);
-                  } else {
-                    setIsDropdownOpen(false);
-                  }
-                }}
-                onKeyDown={(event) => {
-                  if (event.key === 'Enter') {
-                    setIsDropdownOpen(false);
-                    scrollToLibrary();
-                  } else if (event.key === 'Escape') {
-                    setIsDropdownOpen(false);
-                  }
-                }}
-                placeholder="Search across Pinterest, ArtStation, Sketchfab, 2D Animation & Free CC0…"
-                className="h-16 w-full bg-transparent pl-14 pr-24 text-base font-medium text-white outline-none placeholder:text-white/40"
-              />
-              {searchQuery ? (
-                <button
-                  type="button"
-                  onClick={() => {
-                    onSearchChange('');
-                    setIsDropdownOpen(false);
-                  }}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-white/80 hover:bg-white/15 hover:text-white cursor-pointer"
-                >
-                  Clear
-                </button>
-              ) : (
-                <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-xs font-bold text-white/35">Press /</span>
-              )}
+              {totalVideos > 0 && <span className="text-white/45">Millions of cuts & models</span>}
             </div>
 
-            {/* As-You-Type Live Search Dropdown */}
-            <LiveSearchDropdown
-              query={searchQuery}
-              isOpen={isDropdownOpen}
-              onClose={() => setIsDropdownOpen(false)}
-              allVideos={allVideos}
-              onSelectVideo={(video) => setSelectedVideo(video)}
-              onSelectExternal={(item) => {
-                if (item.mediaType === 'video' || (item.mediaUrl && (item.mediaUrl.endsWith('.mp4') || item.mediaUrl.endsWith('.webm')))) {
-                  setSelectedVideo(searchResultToVideo(item));
-                } else {
-                  setSelectedArtwork(item);
-                }
-              }}
-              onViewAllInLibrary={(source) => {
-                setIsDropdownOpen(false);
-                if (source && onSelectSource) {
-                  onSelectSource(source as SourceOption);
-                }
-                scrollToLibrary();
-              }}
-            />
+            <h1 className="max-w-3xl font-display text-5xl font-black leading-[0.9] tracking-[-0.055em] text-white sm:text-6xl md:text-7xl lg:text-[5.6rem]">
+              Find the motion.
+              <span className="block bg-gradient-to-r from-violet-300 via-fuchsia-200 to-amber-200 bg-clip-text text-transparent">
+                Build the shot.
+              </span>
+            </h1>
 
-            {/* Quick Hub Query Chips */}
-            <div className="mt-3 flex flex-wrap items-center gap-1.5">
-              <span className="text-[11px] font-bold text-zinc-400 mr-1">Quick Hub Queries:</span>
-              {[
-                'Character Turnaround',
-                'Sakuga Smears',
-                'Animated 3D Models',
-                'Combat Mechanics',
-                'Animal Locomotion',
-                'Visual Development'
-              ].map((chip) => (
-                <button
-                  key={chip}
-                  type="button"
-                  onClick={() => {
-                    onSearchChange(chip);
-                    scrollToLibrary();
+            <p className="mt-6 max-w-xl text-base font-medium leading-relaxed text-white/70 sm:text-lg">
+              The central animation hub drawing in live turnarounds from ArtStation, pins from Pinterest, interactive 3D models from Sketchfab, and hand-drawn 2D animation cuts.
+            </p>
+
+            <div className="mt-8 max-w-2xl relative z-40">
+              <div className="relative overflow-hidden rounded-2xl bg-black/45 shadow-[0_24px_80px_-28px_rgba(0,0,0,0.9)] backdrop-blur-2xl focus-within:bg-black/60 border border-white/10 focus-within:border-violet-500/50 transition-all">
+                <Search className="pointer-events-none absolute left-5 top-1/2 h-5 w-5 -translate-y-1/2 text-violet-200" />
+                <input
+                  ref={(node) => {
+                    searchInputRef.current = node;
                   }}
-                  className="rounded-full bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:bg-violet-600/30 hover:border-violet-500/50 hover:text-white transition-all"
-                >
-                  {chip}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={scrollToLibrary}
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-black text-[#0b0911] transition-transform hover:scale-[1.03]"
-            >
-              <Play className="h-4 w-4 fill-current" />
-              Browse references
-            </button>
-            <Link
-              href="/profile?tab=studio&upload=true"
-              className="inline-flex h-12 items-center gap-2 rounded-full bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-xl transition-colors hover:bg-white/15"
-            >
-              <Upload className="h-4 w-4" />
-              Share your work
-            </Link>
-            <button
-              type="button"
-              onClick={onOpenPricing}
-              className="inline-flex h-12 items-center gap-2 rounded-full px-4 text-sm font-bold text-amber-200 transition-colors hover:bg-white/10 hover:text-amber-100"
-            >
-              <Sparkles className="h-4 w-4" />
-              Explore Pro
-            </button>
-          </div>
-
-          {featured?.id && (
-            <Link href={`/video/${featured.id}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white/55 hover:text-white">
-              Open the featured reference
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          )}
-        </motion.div>
-
-        {/* Right Column: Clean Studio Announcements & Community Card */}
-        <div className="lg:col-span-5 hidden lg:block">
-          <div className="relative rounded-3xl border border-white/15 bg-[#120e22]/85 p-5 shadow-[0_28px_80px_-24px_rgba(124,58,237,0.45)] backdrop-blur-2xl">
-            {/* Subtle top border rim */}
-            <div className="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-br from-violet-400/20 via-transparent to-cyan-400/15 opacity-70" />
-
-            {/* Deck Header: Live Community Pulse + Slide Switcher */}
-            <div className="relative z-10 flex items-center justify-between gap-2 pb-3.5">
-              <div className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-violet-200">
-                <Users className="h-3.5 w-3.5 text-violet-400" />
-                <span>Studio Announcements</span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                {HERO_ANNOUNCEMENT_SLIDES.map((s, idx) => (
+                  value={searchQuery}
+                  onFocus={() => {
+                    if (searchQuery.trim().length >= 2) setIsDropdownOpen(true);
+                  }}
+                  onChange={(event) => {
+                    onSearchChange(event.target.value);
+                    if (event.target.value.trim().length >= 2) {
+                      setIsDropdownOpen(true);
+                    } else {
+                      setIsDropdownOpen(false);
+                    }
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                      setIsDropdownOpen(false);
+                      scrollToLibrary();
+                    } else if (event.key === 'Escape') {
+                      setIsDropdownOpen(false);
+                    }
+                  }}
+                  placeholder="Search across Pinterest, ArtStation, Sketchfab, 2D Animation & Free CC0…"
+                  className="h-16 w-full bg-transparent pl-14 pr-24 text-base font-medium text-white outline-none placeholder:text-white/40"
+                />
+                {searchQuery ? (
                   <button
-                    key={s.id}
                     type="button"
-                    aria-label={`Show ${s.title}`}
-                    onClick={() => setActiveSlideIdx(idx)}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      idx === activeSlideIdx ? 'w-7 bg-violet-400' : 'w-2 bg-white/25 hover:bg-white/50'
-                    }`}
-                  />
+                    onClick={() => {
+                      onSearchChange('');
+                      setIsDropdownOpen(false);
+                    }}
+                    className="absolute right-4 top-1/2 -translate-y-1/2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold text-white/80 hover:bg-white/15 hover:text-white cursor-pointer"
+                  >
+                    Clear
+                  </button>
+                ) : (
+                  <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-xs font-bold text-white/35">Press /</span>
+                )}
+              </div>
+
+              {/* As-You-Type Live Search Dropdown */}
+              <LiveSearchDropdown
+                query={searchQuery}
+                isOpen={isDropdownOpen}
+                onClose={() => setIsDropdownOpen(false)}
+                allVideos={allVideos}
+                onSelectVideo={(video) => setSelectedVideo(video)}
+                onSelectExternal={(item) => {
+                  if (item.mediaType === 'video' || (item.mediaUrl && (item.mediaUrl.endsWith('.mp4') || item.mediaUrl.endsWith('.webm')))) {
+                    setSelectedVideo(searchResultToVideo(item));
+                  } else {
+                    setSelectedArtwork(item);
+                  }
+                }}
+                onViewAllInLibrary={(source) => {
+                  setIsDropdownOpen(false);
+                  if (source && onSelectSource) {
+                    onSelectSource(source as SourceOption);
+                  }
+                  scrollToLibrary();
+                }}
+              />
+
+              {/* Quick Hub Query Chips */}
+              <div className="mt-3 flex flex-wrap items-center gap-1.5">
+                <span className="text-[11px] font-bold text-zinc-400 mr-1">Quick Hub Queries:</span>
+                {[
+                  'Character Turnaround',
+                  'Sakuga Smears',
+                  'Animated 3D Models',
+                  'Combat Mechanics',
+                  'Animal Locomotion',
+                  'Visual Development'
+                ].map((chip) => (
+                  <button
+                    key={chip}
+                    type="button"
+                    onClick={() => {
+                      onSearchChange(chip);
+                      scrollToLibrary();
+                    }}
+                    className="rounded-full bg-white/5 border border-white/10 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 hover:bg-violet-600/30 hover:border-violet-500/50 hover:text-white transition-all"
+                  >
+                    {chip}
+                  </button>
                 ))}
               </div>
             </div>
 
-            {/* Interactive 3D Floating Preview Stage */}
-            <AnimatePresence mode="wait">
-              <motion.div
-                key={activeSlide.id}
-                initial={reduceMotion ? false : { opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
-                transition={{ duration: 0.28 }}
-                className="relative z-10 space-y-4"
+            <div className="mt-5 flex flex-wrap items-center gap-3">
+              <button
+                type="button"
+                onClick={scrollToLibrary}
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-5 text-sm font-black text-[#0b0911] transition-transform hover:scale-[1.03]"
               >
-                <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black aspect-[16/10] shadow-xl">
-                  <img
-                    src={
-                      activeSlide.id === 'community' && communityAvatars[0]
-                        ? communityAvatars[0].thumbnailUrl || communityAvatars[0].posterUrl || activeSlide.image
-                        : activeSlide.image
-                    }
-                    alt={activeSlide.title}
-                    className="h-full w-full object-cover"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0816] via-transparent to-transparent" />
-                  <span
-                    className={`absolute left-3 top-3 rounded-full border px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider backdrop-blur-md ${activeSlide.tagTone}`}
-                  >
-                    {activeSlide.tag}
-                  </span>
-                </div>
+                <Play className="h-4 w-4 fill-current" />
+                Browse references
+              </button>
+              <Link
+                href="/profile?tab=studio&upload=true"
+                className="inline-flex h-12 items-center gap-2 rounded-full bg-white/10 px-5 text-sm font-bold text-white backdrop-blur-xl transition-colors hover:bg-white/15"
+              >
+                <Upload className="h-4 w-4" />
+                Share your work
+              </Link>
+              <button
+                type="button"
+                onClick={onOpenPricing}
+                className="inline-flex h-12 items-center gap-2 rounded-full px-4 text-sm font-bold text-amber-200 transition-colors hover:bg-white/10 hover:text-amber-100"
+              >
+                <Sparkles className="h-4 w-4" />
+                Explore Pro
+              </button>
+            </div>
 
-                <div className="space-y-1.5">
-                  <h2 className="text-xl font-black tracking-tight text-white">
-                    {activeSlide.title}
-                  </h2>
-                  <p className="text-xs text-zinc-300 leading-relaxed">
-                    {activeSlide.desc}
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-2 pt-1">
-                  {activeSlide.id === 'pro' ? (
-                    <button
-                      type="button"
-                      onClick={onOpenPricing}
-                      className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 text-xs font-extrabold text-white shadow-lg shadow-violet-950/50 hover:from-violet-500 hover:to-fuchsia-500 transition cursor-pointer"
-                    >
-                      <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-                      <span>{activeSlide.ctaLabel}</span>
-                    </button>
-                  ) : (
-                    <Link
-                      href={activeSlide.href}
-                      className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 text-xs font-extrabold text-white shadow-lg shadow-violet-950/50 hover:from-violet-500 hover:to-indigo-500 transition"
-                    >
-                      {(activeSlide.id === 'maya' || activeSlide.id === 'blender') ? <Download className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 fill-current" />}
-                      <span>{activeSlide.ctaLabel}</span>
-                    </Link>
-                  )}
-
-                  {activeSlide.secondaryHref && activeSlide.secondaryLabel && (
-                    <Link
-                      href={activeSlide.secondaryHref}
-                      className="inline-flex h-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] px-3.5 text-xs font-bold text-zinc-200 hover:bg-white/12 hover:text-white transition"
-                    >
-                      {activeSlide.secondaryLabel}
-                    </Link>
-                  )}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-
-            {/* Mini Live Community Avatars Footer */}
-            {communityAvatars.length > 0 && (
-              <div className="relative z-10 mt-4 flex items-center justify-between border-t border-white/10 pt-3.5">
-                <div className="flex items-center gap-2">
-                  <div className="flex -space-x-2">
-                    {communityAvatars.map((shot) => (
-                      <img
-                        key={shot.id}
-                        src={shot.thumbnailUrl || shot.posterUrl}
-                        alt={shot.uploader || shot.title || 'Animator'}
-                        className="h-7 w-7 rounded-full border-2 border-[#120e22] object-cover"
-                      />
-                    ))}
-                  </div>
-                  <span className="text-[11px] font-semibold text-zinc-300">
-                    Active community reels &amp; breakdowns
-                  </span>
-                </div>
-                <Link href="/feed" className="text-[11px] font-bold text-violet-300 hover:text-violet-200">
-                  View all →
-                </Link>
-              </div>
+            {featured?.id && (
+              <Link href={`/video/${featured.id}`} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-white/55 hover:text-white">
+                Open the featured reference
+                <ArrowRight className="h-4 w-4" />
+              </Link>
             )}
+          </motion.div>
+
+          {/* Right Column: Clean Studio Announcements & Community Card */}
+          <div className="lg:col-span-5 hidden lg:block">
+            <div className="relative rounded-3xl border border-white/15 bg-[#120e22]/85 p-5 shadow-[0_28px_80px_-24px_rgba(124,58,237,0.45)] backdrop-blur-2xl">
+              {/* Subtle top border rim */}
+              <div className="pointer-events-none absolute -inset-px rounded-3xl bg-gradient-to-br from-violet-400/20 via-transparent to-cyan-400/15 opacity-70" />
+
+              {/* Deck Header: Live Community Pulse + Slide Switcher */}
+              <div className="relative z-10 flex items-center justify-between gap-2 pb-3.5">
+                <div className="inline-flex items-center gap-2 text-[11px] font-black uppercase tracking-[0.16em] text-violet-200">
+                  <Users className="h-3.5 w-3.5 text-violet-400" />
+                  <span>Studio Announcements</span>
+                </div>
+                <div className="flex items-center gap-1.5">
+                  {HERO_ANNOUNCEMENT_SLIDES.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      aria-label={`Show ${s.title}`}
+                      onClick={() => setActiveSlideIdx(idx)}
+                      className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${idx === activeSlideIdx ? 'w-7 bg-violet-400' : 'w-2 bg-white/25 hover:bg-white/50'
+                        }`}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Interactive 3D Floating Preview Stage */}
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSlide.id}
+                  initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={reduceMotion ? undefined : { opacity: 0, y: -10 }}
+                  transition={{ duration: 0.28 }}
+                  className="relative z-10 space-y-4"
+                >
+                  <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black aspect-[16/10] shadow-xl">
+                    <img
+                      src={
+                        activeSlide.id === 'community' && communityAvatars[0]
+                          ? communityAvatars[0].thumbnailUrl || communityAvatars[0].posterUrl || activeSlide.image
+                          : activeSlide.image
+                      }
+                      alt={activeSlide.title}
+                      className="h-full w-full object-cover"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0816] via-transparent to-transparent" />
+                    <span
+                      className={`absolute left-3 top-3 rounded-full border px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider backdrop-blur-md ${activeSlide.tagTone}`}
+                    >
+                      {activeSlide.tag}
+                    </span>
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <h2 className="text-xl font-black tracking-tight text-white">
+                      {activeSlide.title}
+                    </h2>
+                    <p className="text-xs text-zinc-300 leading-relaxed">
+                      {activeSlide.desc}
+                    </p>
+                  </div>
+
+                  <div className="flex items-center gap-2 pt-1">
+                    {activeSlide.id === 'pro' ? (
+                      <button
+                        type="button"
+                        onClick={onOpenPricing}
+                        className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 px-4 text-xs font-extrabold text-white shadow-lg shadow-violet-950/50 hover:from-violet-500 hover:to-fuchsia-500 transition cursor-pointer"
+                      >
+                        <Sparkles className="h-3.5 w-3.5 text-amber-300" />
+                        <span>{activeSlide.ctaLabel}</span>
+                      </button>
+                    ) : (
+                      <Link
+                        href={activeSlide.href}
+                        className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 px-4 text-xs font-extrabold text-white shadow-lg shadow-violet-950/50 hover:from-violet-500 hover:to-indigo-500 transition"
+                      >
+                        {(activeSlide.id === 'maya' || activeSlide.id === 'blender') ? <Download className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5 fill-current" />}
+                        <span>{activeSlide.ctaLabel}</span>
+                      </Link>
+                    )}
+
+                    {activeSlide.secondaryHref && activeSlide.secondaryLabel && (
+                      <Link
+                        href={activeSlide.secondaryHref}
+                        className="inline-flex h-10 items-center justify-center rounded-xl border border-white/15 bg-white/[0.06] px-3.5 text-xs font-bold text-zinc-200 hover:bg-white/12 hover:text-white transition"
+                      >
+                        {activeSlide.secondaryLabel}
+                      </Link>
+                    )}
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+
+              {/* Mini Live Community Avatars Footer */}
+              {communityAvatars.length > 0 && (
+                <div className="relative z-10 mt-4 flex items-center justify-between border-t border-white/10 pt-3.5">
+                  <div className="flex items-center gap-2">
+                    <div className="flex -space-x-2">
+                      {communityAvatars.map((shot) => (
+                        <img
+                          key={shot.id}
+                          src={shot.thumbnailUrl || shot.posterUrl}
+                          alt={shot.uploader || shot.title || 'Animator'}
+                          className="h-7 w-7 rounded-full border-2 border-[#120e22] object-cover"
+                        />
+                      ))}
+                    </div>
+                    <span className="text-[11px] font-semibold text-zinc-300">
+                      Active community reels &amp; breakdowns
+                    </span>
+                  </div>
+                  <Link href="/feed" className="text-[11px] font-bold text-violet-300 hover:text-violet-200">
+                    View all →
+                  </Link>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
         </div>
       </div>
 

@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import { getUserProfileByUsernameOrId } from '@/lib/firestore';
+import { parsePortfolioShareQuery, portfolioSharePath } from '@/lib/portfolio-showcase';
 
 export default function UserProfileRedirectPage() {
   const params = useParams();
@@ -12,16 +13,22 @@ export default function UserProfileRedirectPage() {
   useEffect(() => {
     if (!userId) return;
     async function redirect() {
+      const query = new URLSearchParams(window.location.search);
+      const readParameter = (name: string) => {
+        const values = query.getAll(name);
+        return values.length === 1 ? values[0] : undefined;
+      };
+      const selection = parsePortfolioShareQuery({ view: readParameter('view'), item: readParameter('item') });
       try {
         const profile = await getUserProfileByUsernameOrId(userId);
         if (profile?.username) {
-          router.replace(`/${profile.username}`);
+          router.replace(portfolioSharePath(profile.username, selection));
           return;
         }
       } catch (err) {
         console.error('Error resolving user redirect:', err);
       }
-      router.replace(`/${userId}`);
+      router.replace(portfolioSharePath(userId, selection));
     }
     redirect();
   }, [userId, router]);

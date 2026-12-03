@@ -2,6 +2,49 @@ import type { BlogPost } from './types';
 
 export const STATIC_BLOG_POSTS: BlogPost[] = [
   {
+    id: 'soccer-kick-animation-reference',
+    slug: 'soccer-kick-animation-reference',
+    title: 'Soccer Kick Animation Reference: 9 Key Poses to Study',
+    seoTitle: 'Soccer Kick Animation Reference: 9 Key Poses',
+    seoDescription: 'Study nine soccer kick poses across three illustrated reference sheets. Block the plant foot, space ball contact, and animate a believable recovery.',
+    excerpt: 'Three original pose sheets show how the plant foot anchors the kick, how spacing sells contact, and how the character regains balance after the ball has left.',
+    coverImage: '/studies/soccer-kick-animation-reference/contact-spacing.svg',
+    status: 'published',
+    author: 'Animation Reference Team',
+    keywords: ['soccer kick animation reference', 'kick animation poses', 'body mechanics animation', 'ball contact animation', 'plant foot'],
+    createdAt: { seconds: 1796256000 },
+    updatedAt: { seconds: 1796256000 },
+    content: `A kick can have a strong contact pose and still feel weightless. For this study, track three landmarks instead of the whole character: the plant foot, the pelvis, and the kicking ankle. The foot tells you where the weight is supported. The pelvis shows where that weight is going. The ankle shows how quickly the swing is closing the gap.
+
+These nine drawings are original stylized side-view references for one 24 fps blocking exercise, not motion-capture measurements. Use the frame numbers as a starting point, not a universal timing chart.
+
+## 1. Make the plant read before you worry about the ball
+
+Compare frames 01, 05, and 08 on the plant sheet. At 05 the support foot reaches its mark. By 08 the foot stays in the same place, but the pelvis has moved closer to it and the knee bends. That change is what makes the character look supported rather than pinned in place.
+
+In Maya or Blender, mark the plant location and watch it in both the side view and the shot camera. You can keep the grounded part of the sole in place while letting the heel lift or the foot pivot later. If the whole foot drifts during the load, correct the slide before changing your kick pose.
+
+## 2. Put the largest spacing next to contact
+
+Compare frames 09, 11, and 12 on the contact sheet. Mark the ankle on each pose. Compare the average spacing per frame from 09 to 11 against the distance covered from 11 to 12. There are two frame intervals in the first span and one in the second. If you just compare the raw distances, you miss where the swing actually speeds up.
+
+Block the ball separately. Keep it still through the approach, establish a readable contact pose, then let the next drawing show it clearly separating. This exercise reads from the side; in your shot camera, check that the silhouette shows the foot arriving before the ball seems to move.
+
+## 3. Give the character a place to land
+
+Compare frames 13, 17, and 25 on the recovery sheet. The ball is already moving when the leg continues through. The character then steps to regain support. Avoid snapping directly from contact back to standing. Put in one clear follow-through shape and one clear recovery pose, and decide where the weight lands between them.
+
+Try two passes without moving contact off frame 12. For a quick pass, reduce the size of the follow-through and get back over the feet sooner. For a driven kick, compare a larger swing-through and a longer recovery. Play both at speed and see if you can tell which is which without looking at the ball.
+
+## A five-minute shot check
+
+- **Plant:** Overlay frames 05 and 08. Does the support foot stay on its mark while the hips move?
+- **Contact:** Scrub frames 09 through 13. Is the largest one-frame ankle move near contact? Does the ball wait for the foot?
+- **Recovery:** Turn off the ball and replay. Does the body still tell you when the kick happened and where the next step lands?
+
+Find a second action to study in the [Body Mechanics reference collection](/resources/body-mechanics-animation-reference), or load your own footage in the [frame-by-frame player](/frame-by-frame-player) and mark the same three landmarks.`,
+  },
+  {
     id: 'smear-frames-in-3d-animation-guide',
     slug: 'smear-frames-in-3d-animation-guide',
     title: 'Smear Frames in 3D Animation: Maya and Blender Guide',

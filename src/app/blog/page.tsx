@@ -12,11 +12,11 @@ const BASE_URL = 'https://animationreference.org';
 export const metadata: Metadata = {
     title: 'Animation Study Guides & Articles',
     description:
-        'Practical guides on studying animation reference: combat timing, hit reactions, locomotion cycles, acting and more — with frame-by-frame clips embedded in every article.',
+        'Practical guides on studying animation reference: combat timing, hit reactions, locomotion cycles, acting and more — with frame-by-frame clips and illustrated pose studies.',
     alternates: { canonical: `${BASE_URL}/blog` },
     openGraph: {
         title: 'Animation Study Guides & Articles | Animation Reference',
-        description: 'Practical guides on studying animation reference, with clips embedded in every article.',
+        description: 'Practical guides on studying animation reference, with clips and illustrated pose studies.',
         url: `${BASE_URL}/blog`,
         siteName: 'Animation Reference',
         type: 'website',
@@ -57,7 +57,7 @@ export default async function BlogIndexPage() {
                 </h1>
                 <p className="text-muted-foreground leading-relaxed">
                     Practical, frame-by-frame guides to studying animation reference — combat, reactions,
-                    locomotion and acting — with clips from the library embedded in every article.
+                    locomotion and acting — with library clips and original illustrated pose sheets.
                 </p>
             </header>
 

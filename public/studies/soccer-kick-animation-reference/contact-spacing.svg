@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="488" viewBox="0 0 1120 488" role="img" aria-labelledby="title desc">
+<title id="title">Swing spacing and ball contact</title><desc id="desc">A side-view pose sheet for frames 09, 11 and 12, showing the swing foot trailing, speeding up and contacting the ball while the support foot stays planted.</desc>
+<style>text{font-family:system-ui,sans-serif}.kicker{font-size:17px;letter-spacing:3px;font-weight:750;fill:#cdb5f9}.title{font-size:36px;font-weight:800;fill:#f5f6fc}.frame{font-size:14px;font-weight:750;fill:#b9a3e7;letter-spacing:1.3px}.pose{font-size:21px;font-weight:700;fill:#f5f6fc}.annotation{font-size:15px;fill:#d2dbee}.foot{fill:#ced7eb;font-size:15px}.muted{fill:#9aacc7;font-size:13px;letter-spacing:.8px}</style>
+<rect width="1120" height="488" rx="26" fill="#0b1220"/>
+<text class="kicker" x="31" y="45">02  /  SPACE THE SWING</text>
+<text class="title" x="30" y="95">Swing spacing and ball contact</text>
+<g transform="translate(30 128)">
+<rect width="338" height="292" rx="19" fill="#121c2e" stroke="#324159"/>
+<text class="frame" x="19" y="30">FRAME 09</text><text class="pose" x="19" y="58">Lag</text>
+<path d="M24 205h290" stroke="#46566f" stroke-width="2"/><path d="M172 90v116" stroke="#3b4c67" stroke-width="1" stroke-dasharray="5 6"/>
+<path d="M113,156 Q153,171 192,185" fill="none" stroke="#ffbf77" opacity=".55" stroke-width="2" stroke-dasharray="5 5"/>
+<polyline points="155,103 131,109 112,121" fill="none" stroke="#6985a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="161,129 174,157 172,190 186,198" fill="none" stroke="#7bd6ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="161,129 157,157 113,156 124,164" fill="none" stroke="#ffc07e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="161,129 154,98" fill="none" stroke="#f1f5fd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M154,98 L153,75" stroke="#f1f5fd" stroke-width="10" stroke-linecap="round"/><polyline points="155,103 177,116 186,134" fill="none" stroke="#aabbd3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="153" cy="75" r="13" fill="#f1f5fd" /><circle cx="161" cy="129" r="5" fill="#d4a5fa" />
+<circle cx="211" cy="194" r="10" fill="#f7edd8" stroke="#122034" stroke-width="2"/>
+<text class="annotation" x="19" y="254">Ankle trails the swing knee.</text></g>
+<g transform="translate(391 128)">
+<rect width="338" height="292" rx="19" fill="#121c2e" stroke="#324159"/>
+<text class="frame" x="19" y="30">FRAME 11</text><text class="pose" x="19" y="58">Accelerate</text>
+<path d="M24 205h290" stroke="#46566f" stroke-width="2"/><path d="M172 90v116" stroke="#3b4c67" stroke-width="1" stroke-dasharray="5 6"/>
+<path d="M113,156 Q153,171 192,185" fill="none" stroke="#ffbf77" opacity=".55" stroke-width="2" stroke-dasharray="5 5"/>
+<polyline points="155,105 128,111 110,123" fill="none" stroke="#6985a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="164,130 173,159 172,190 186,198" fill="none" stroke="#7bd6ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="164,130 185,149 158,173 169,181" fill="none" stroke="#ffc07e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="164,130 154,99" fill="none" stroke="#f1f5fd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M154,99 L153,76" stroke="#f1f5fd" stroke-width="10" stroke-linecap="round"/><polyline points="155,105 176,112 190,127" fill="none" stroke="#aabbd3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="153" cy="76" r="13" fill="#f1f5fd" /><circle cx="164" cy="130" r="5" fill="#d4a5fa" />
+<circle cx="211" cy="194" r="10" fill="#f7edd8" stroke="#122034" stroke-width="2"/>
+<text class="annotation" x="19" y="254">Ankle closes the gap.</text></g>
+<g transform="translate(752 128)">
+<rect width="338" height="292" rx="19" fill="#121c2e" stroke="#324159"/>
+<text class="frame" x="19" y="30">FRAME 12</text><text class="pose" x="19" y="58">Contact</text>
+<path d="M24 205h290" stroke="#46566f" stroke-width="2"/><path d="M172 90v116" stroke="#3b4c67" stroke-width="1" stroke-dasharray="5 6"/>
+<path d="M113,156 Q153,171 192,185" fill="none" stroke="#ffbf77" opacity=".55" stroke-width="2" stroke-dasharray="5 5"/>
+<polyline points="157,103 128,107 111,120" fill="none" stroke="#6985a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="167,128 173,158 172,190 186,198" fill="none" stroke="#7bd6ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="167,128 192,149 193,184 204,192" fill="none" stroke="#ffc07e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="167,128 155,98" fill="none" stroke="#f1f5fd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M155,98 L155,75" stroke="#f1f5fd" stroke-width="10" stroke-linecap="round"/><polyline points="157,103 180,106 193,122" fill="none" stroke="#aabbd3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="155" cy="75" r="13" fill="#f1f5fd" /><circle cx="167" cy="128" r="5" fill="#d4a5fa" />
+<circle cx="211" cy="194" r="10" fill="#f7edd8" stroke="#122034" stroke-width="2"/>
+<text class="annotation" x="19" y="254">The toe meets the ball.</text></g>
+<text class="foot" x="31" y="454"><tspan fill="#7bd6ee">●</tspan> Original support leg  <tspan fill="#ffc07e">●</tspan> Kicking leg</text>
+<text class="muted" x="1090" y="454" text-anchor="end">ANIMREF / ORIGINAL STYLIZED POSE STUDY · 24 FPS</text>
+</svg>

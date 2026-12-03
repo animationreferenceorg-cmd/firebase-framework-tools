@@ -10,6 +10,7 @@ import Link from 'next/link';
 import { filterAvailableVideos } from '@/lib/video-availability';
 import { getAllSnapshotVideos } from '@/lib/videoSnapshot.server';
 import { STATIC_BLOG_POSTS } from '@/lib/static-blog-posts';
+import { BLOG_STUDY_SHEETS } from '@/lib/blog-study-sheets';
 
 export const dynamic = 'force-dynamic';
 
@@ -407,6 +408,7 @@ export default async function SeoLandingPage({ params }: Props) {
     }
 
     const enriched = ENRICHED_BLOG_CONTENT[slug];
+    const studySheets = BLOG_STUDY_SHEETS[slug] ?? [];
 
     let videos: Video[] = [];
     if (post.videoIds && post.videoIds.length > 0) {
@@ -420,7 +422,7 @@ export default async function SeoLandingPage({ params }: Props) {
         }
     }
 
-    if (videos.length === 0) {
+    if (videos.length === 0 && studySheets.length === 0) {
         try {
             const snapshotVids = getAllSnapshotVideos();
             const keyword = slug.split('-')[0];
@@ -493,6 +495,24 @@ export default async function SeoLandingPage({ params }: Props) {
                             <strong className="text-white">{post.title}</strong> is a dedicated reference breakdown for animators studying biomechanics, keyframing cadence, and weight transfer at 24 frames per second.
                         </p>
                     </div>
+
+                    {studySheets.length > 0 && (
+                        <section className="space-y-6" aria-labelledby="original-study-sheets">
+                            <h2 id="original-study-sheets" className="text-2xl font-extrabold text-white">
+                                Original pose references
+                            </h2>
+                            {studySheets.map(sheet => (
+                                <figure key={sheet.path} className="space-y-3">
+                                    <a href={sheet.path} className="block rounded-xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-purple-300" aria-label={`Open full-size pose sheet: ${sheet.title}`}>
+                                        {/* SVG is generated locally for this study; keep its text and linework sharp. */}
+                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                        <img src={sheet.path} alt={sheet.alt} width={1120} height={488} className="h-auto w-full rounded-xl" loading="lazy" />
+                                    </a>
+                                    <figcaption className="text-sm leading-relaxed text-zinc-300">{sheet.description}</figcaption>
+                                </figure>
+                            ))}
+                        </section>
+                    )}
 
                     {/* Original Blog Content if present */}
                     {post.content && post.content.trim().length > 0 && (

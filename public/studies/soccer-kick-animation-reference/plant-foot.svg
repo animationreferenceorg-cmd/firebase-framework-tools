@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="488" viewBox="0 0 1120 488" role="img" aria-labelledby="title desc">
+<title id="title">Plant foot and weight transfer</title><desc id="desc">A side-view pose sheet for frames 01, 05 and 08 of a sample kick, showing the approach, plant contact and weight settling over the support foot.</desc>
+<style>text{font-family:system-ui,sans-serif}.kicker{font-size:17px;letter-spacing:3px;font-weight:750;fill:#cdb5f9}.title{font-size:36px;font-weight:800;fill:#f5f6fc}.frame{font-size:14px;font-weight:750;fill:#b9a3e7;letter-spacing:1.3px}.pose{font-size:21px;font-weight:700;fill:#f5f6fc}.annotation{font-size:15px;fill:#d2dbee}.foot{fill:#ced7eb;font-size:15px}.muted{fill:#9aacc7;font-size:13px;letter-spacing:.8px}</style>
+<rect width="1120" height="488" rx="26" fill="#0b1220"/>
+<text class="kicker" x="31" y="45">01  /  SET THE SUPPORT</text>
+<text class="title" x="30" y="95">Plant foot and weight transfer</text>
+<g transform="translate(30 128)">
+<rect width="338" height="292" rx="19" fill="#121c2e" stroke="#324159"/>
+<text class="frame" x="19" y="30">FRAME 01</text><text class="pose" x="19" y="58">Approach</text>
+<path d="M24 205h290" stroke="#46566f" stroke-width="2"/><path d="M172 90v116" stroke="#3b4c67" stroke-width="1" stroke-dasharray="5 6"/>
+
+<polyline points="112,101 91,117 84,140" fill="none" stroke="#6985a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="104,126 141,154 172,190 186,198" fill="none" stroke="#7bd6ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="104,126 84,153 64,183 75,191" fill="none" stroke="#ffc07e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="104,126 116,98" fill="none" stroke="#f1f5fd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M116,98 L122,75" stroke="#f1f5fd" stroke-width="10" stroke-linecap="round"/><polyline points="112,101 131,112 140,127" fill="none" stroke="#aabbd3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="122" cy="75" r="13" fill="#f1f5fd" /><circle cx="104" cy="126" r="5" fill="#d4a5fa" />
+<circle cx="211" cy="194" r="10" fill="#f7edd8" stroke="#122034" stroke-width="2"/>
+<text class="annotation" x="19" y="254">Pelvis still behind plant point.</text></g>
+<g transform="translate(391 128)">
+<rect width="338" height="292" rx="19" fill="#121c2e" stroke="#324159"/>
+<text class="frame" x="19" y="30">FRAME 05</text><text class="pose" x="19" y="58">Plant contact</text>
+<path d="M24 205h290" stroke="#46566f" stroke-width="2"/><path d="M172 90v116" stroke="#3b4c67" stroke-width="1" stroke-dasharray="5 6"/>
+
+<polyline points="140,101 122,115 108,134" fill="none" stroke="#6985a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="137,128 158,154 172,190 186,198" fill="none" stroke="#7bd6ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="137,128 111,154 84,178 95,186" fill="none" stroke="#ffc07e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="137,128 143,98" fill="none" stroke="#f1f5fd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M143,98 L147,75" stroke="#f1f5fd" stroke-width="10" stroke-linecap="round"/><polyline points="140,101 160,114 166,133" fill="none" stroke="#aabbd3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="147" cy="75" r="13" fill="#f1f5fd" /><circle cx="137" cy="128" r="5" fill="#d4a5fa" />
+<circle cx="211" cy="194" r="10" fill="#f7edd8" stroke="#122034" stroke-width="2"/>
+<text class="annotation" x="19" y="254">Foot locks to the ground.</text></g>
+<g transform="translate(752 128)">
+<rect width="338" height="292" rx="19" fill="#121c2e" stroke="#324159"/>
+<text class="frame" x="19" y="30">FRAME 08</text><text class="pose" x="19" y="58">Load</text>
+<path d="M24 205h290" stroke="#46566f" stroke-width="2"/><path d="M172 90v116" stroke="#3b4c67" stroke-width="1" stroke-dasharray="5 6"/>
+
+<polyline points="154,106 129,110 110,123" fill="none" stroke="#6985a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="160,134 172,158 172,190 186,198" fill="none" stroke="#7bd6ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="160,134 129,158 99,149 110,157" fill="none" stroke="#ffc07e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="160,134 153,103" fill="none" stroke="#f1f5fd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M153,103 L153,81" stroke="#f1f5fd" stroke-width="10" stroke-linecap="round"/><polyline points="154,106 176,117 183,137" fill="none" stroke="#aabbd3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="153" cy="81" r="13" fill="#f1f5fd" /><circle cx="160" cy="134" r="5" fill="#d4a5fa" />
+<circle cx="211" cy="194" r="10" fill="#f7edd8" stroke="#122034" stroke-width="2"/>
+<text class="annotation" x="19" y="254">Hips travel over support.</text></g>
+<text class="foot" x="31" y="454"><tspan fill="#7bd6ee">●</tspan> Original support leg  <tspan fill="#ffc07e">●</tspan> Kicking leg</text>
+<text class="muted" x="1090" y="454" text-anchor="end">ANIMREF / ORIGINAL STYLIZED POSE STUDY · 24 FPS</text>
+</svg>

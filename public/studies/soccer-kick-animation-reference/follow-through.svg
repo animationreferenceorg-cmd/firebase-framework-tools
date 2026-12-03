@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="488" viewBox="0 0 1120 488" role="img" aria-labelledby="title desc">
+<title id="title">Follow-through and recovery</title><desc id="desc">A side-view pose sheet for frames 13, 17 and 25, showing the follow-through, swing apex and recovery step after the ball leaves.</desc>
+<style>text{font-family:system-ui,sans-serif}.kicker{font-size:17px;letter-spacing:3px;font-weight:750;fill:#cdb5f9}.title{font-size:36px;font-weight:800;fill:#f5f6fc}.frame{font-size:14px;font-weight:750;fill:#b9a3e7;letter-spacing:1.3px}.pose{font-size:21px;font-weight:700;fill:#f5f6fc}.annotation{font-size:15px;fill:#d2dbee}.foot{fill:#ced7eb;font-size:15px}.muted{fill:#9aacc7;font-size:13px;letter-spacing:.8px}</style>
+<rect width="1120" height="488" rx="26" fill="#0b1220"/>
+<text class="kicker" x="31" y="45">03  /  FINISH THE MOTION</text>
+<text class="title" x="30" y="95">Follow-through and recovery</text>
+<g transform="translate(30 128)">
+<rect width="338" height="292" rx="19" fill="#121c2e" stroke="#324159"/>
+<text class="frame" x="19" y="30">FRAME 13</text><text class="pose" x="19" y="58">Release</text>
+<path d="M24 205h290" stroke="#46566f" stroke-width="2"/><path d="M172 90v116" stroke="#3b4c67" stroke-width="1" stroke-dasharray="5 6"/>
+
+<polyline points="156,102 128,104 112,114" fill="none" stroke="#6985a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="168,127 173,157 172,190 186,198" fill="none" stroke="#7bd6ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="168,127 191,144 216,166 227,174" fill="none" stroke="#ffc07e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="168,127 155,96" fill="none" stroke="#f1f5fd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M155,96 L154,73" stroke="#f1f5fd" stroke-width="10" stroke-linecap="round"/><polyline points="156,102 180,105 198,114" fill="none" stroke="#aabbd3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="154" cy="73" r="13" fill="#f1f5fd" /><circle cx="168" cy="127" r="5" fill="#d4a5fa" />
+<circle cx="237" cy="184" r="10" fill="#f7edd8" stroke="#122034" stroke-width="2"/>
+<text class="annotation" x="19" y="254">Ball leads the follow-through.</text></g>
+<g transform="translate(391 128)">
+<rect width="338" height="292" rx="19" fill="#121c2e" stroke="#324159"/>
+<text class="frame" x="19" y="30">FRAME 17</text><text class="pose" x="19" y="58">Apex</text>
+<path d="M24 205h290" stroke="#46566f" stroke-width="2"/><path d="M172 90v116" stroke="#3b4c67" stroke-width="1" stroke-dasharray="5 6"/>
+
+<polyline points="159,99 131,103 116,102" fill="none" stroke="#6985a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="172,125 174,154 172,190 186,198" fill="none" stroke="#7bd6ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="172,125 201,128 226,143 237,151" fill="none" stroke="#ffc07e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="172,125 157,94" fill="none" stroke="#f1f5fd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M157,94 L155,72" stroke="#f1f5fd" stroke-width="10" stroke-linecap="round"/><polyline points="159,99 181,97 198,89" fill="none" stroke="#aabbd3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="155" cy="72" r="13" fill="#f1f5fd" /><circle cx="172" cy="125" r="5" fill="#d4a5fa" />
+<circle cx="283" cy="163" r="10" fill="#f7edd8" stroke="#122034" stroke-width="2"/>
+<text class="annotation" x="19" y="254">Swing crosses the body line.</text></g>
+<g transform="translate(752 128)">
+<rect width="338" height="292" rx="19" fill="#121c2e" stroke="#324159"/>
+<text class="frame" x="19" y="30">FRAME 25</text><text class="pose" x="19" y="58">Recover</text>
+<path d="M24 205h290" stroke="#46566f" stroke-width="2"/><path d="M172 90v116" stroke="#3b4c67" stroke-width="1" stroke-dasharray="5 6"/>
+
+<polyline points="194,98 174,117 177,137" fill="none" stroke="#6985a9" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polyline points="197,125 182,156 172,185 186,193" fill="none" stroke="#7bd6ee" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="197,125 220,153 226,190 237,198" fill="none" stroke="#ffc07e" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="197,125 193,93" fill="none" stroke="#f1f5fd" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><path d="M193,93 L194,71" stroke="#f1f5fd" stroke-width="10" stroke-linecap="round"/><polyline points="194,98 208,112 221,128" fill="none" stroke="#aabbd3" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="194" cy="71" r="13" fill="#f1f5fd" /><circle cx="197" cy="125" r="5" fill="#d4a5fa" />
+
+<text class="annotation" x="19" y="254">New foot takes the weight.</text></g>
+<text class="foot" x="31" y="454"><tspan fill="#7bd6ee">●</tspan> Original support leg  <tspan fill="#ffc07e">●</tspan> Kicking leg</text>
+<text class="muted" x="1090" y="454" text-anchor="end">ANIMREF / ORIGINAL STYLIZED POSE STUDY · 24 FPS</text>
+</svg>

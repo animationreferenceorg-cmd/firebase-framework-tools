@@ -629,7 +629,7 @@ export async function getDatabaseVideosAsPortfolioItems(limitCount = 12): Promis
 /**
  * Fetches all portfolio & WIP items for a given user.
  */
-export async function getUserPortfolioItems(userId: string): Promise<PortfolioItem[]> {
+export async function getUserPortfolioItems(userId: string, options: { publicOnly?: boolean } = {}): Promise<PortfolioItem[]> {
   const fetchFirestore = async (): Promise<PortfolioItem[]> => {
     try {
       const collectionRef = collection(db, PORTFOLIO_COLLECTION);
@@ -654,6 +654,12 @@ export async function getUserPortfolioItems(userId: string): Promise<PortfolioIt
     } catch (e) {}
     return [];
   };
+
+  // portfolio_items documents are public under the existing Firestore rules.
+  // Public profiles must not display or migrate work that only exists in the current browser.
+  if (options.publicOnly) {
+    return (await fetchFirestore()).sort((a, b) => portfolioCreatedAtSeconds(b) - portfolioCreatedAtSeconds(a));
+  }
 
   const [firestoreItems, idbItems] = await Promise.all([
     fetchFirestore(),

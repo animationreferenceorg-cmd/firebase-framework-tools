@@ -40,6 +40,8 @@ import { LimitReachedDialog } from '@/components/LimitReachedDialog';
 import { PricingDialog } from '@/components/PricingDialog';
 import type { ReferenceBoard, ReferenceClip, Video } from '@/lib/types';
 import { cn } from '@/lib/utils';
+import { clipSaveAuthHref } from '@/lib/clip-save-intent';
+import { track } from '@/lib/analytics';
 
 const SUGGESTED_BOARDS = [
   'Body Mechanics',
@@ -53,10 +55,12 @@ export function SaveClipToBoardDialog({
   clip,
   open,
   onOpenChange,
+  returnAfterAuth = false,
 }: {
   clip: ReferenceClip;
   open: boolean;
   onOpenChange(open: boolean): void;
+  returnAfterAuth?: boolean;
 }) {
   const { user } = useAuth();
   const { userProfile } = useUser();
@@ -334,10 +338,27 @@ export function SaveClipToBoardDialog({
 
         {!user ? (
           <div className="py-8 text-center space-y-3">
-            <p className="text-sm text-zinc-400">Sign in to organize and save clips into your boards.</p>
-            <Button asChild className="rounded-2xl bg-purple-600 hover:bg-purple-500 font-bold">
-              <Link href="/login">Sign in to save</Link>
-            </Button>
+            <p className="text-sm text-zinc-400">
+              {returnAfterAuth
+                ? 'Create a free account or sign in. We’ll bring you back here to choose a board.'
+                : 'Sign in to organize and save clips into your boards.'}
+            </p>
+            {returnAfterAuth ? (
+              <div className="flex flex-wrap justify-center gap-2">
+                <Button asChild className="rounded-2xl bg-purple-600 hover:bg-purple-500 font-bold">
+                  <Link href={clipSaveAuthHref(clip.id, true)} onClick={() => track('signup_prompt_clicked', { source: 'clip_detail_save' })}>
+                    Create free account
+                  </Link>
+                </Button>
+                <Button asChild variant="outline" className="rounded-2xl">
+                  <Link href={clipSaveAuthHref(clip.id)}>Sign in</Link>
+                </Button>
+              </div>
+            ) : (
+              <Button asChild className="rounded-2xl bg-purple-600 hover:bg-purple-500 font-bold">
+                <Link href="/login">Sign in to save</Link>
+              </Button>
+            )}
           </div>
         ) : (
           <div className="space-y-4 pt-1">

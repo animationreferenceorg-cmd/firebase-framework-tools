@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ACCESS_LIMITS, GUEST_UNLOCKED_LIMIT } from '@/lib/plans';
 import Link from 'next/link';
 import { 
   Sparkles, 
@@ -110,7 +111,7 @@ const FAQS = [
   },
   {
     q: 'Is access to the reference library free?',
-    a: 'Yes. Unauthenticated visitors get 8 references to study, and free registered accounts get 15 daily references with unlimited boards. Upgrading to Pro gives unlimited library access, side-by-side playblast comparison, and 4K downloads for only $1 for your first month ($5/mo thereafter).',
+    a: `Yes. Guests get ${GUEST_UNLOCKED_LIMIT} references to study, and free accounts get ${ACCESS_LIMITS.free.maxUnlockedReferences} new references per day with unlimited boards. Pro gives unlimited library access, side-by-side playblast comparison, and MP4 downloads. Visit the pricing page for current plans.`,
   },
 ];
 
@@ -173,7 +174,7 @@ export default function AnimationReferenceLibraryPage() {
           </Button>
           <Button asChild variant="outline" size="lg" className="h-14 px-8 rounded-2xl text-base font-semibold border-white/15 bg-white/5 hover:bg-white/10 text-white">
             <Link href="/pricing">
-              Get Pro for $1 Intro Offer
+              See Pro Plans
             </Link>
           </Button>
         </div>
@@ -307,11 +308,11 @@ export default function AnimationReferenceLibraryPage() {
             </Button>
             <Button asChild variant="outline" size="lg" className="h-14 px-8 rounded-2xl text-base font-semibold border-white/20 bg-white/5 hover:bg-white/10 text-white cursor-pointer">
               <Link href="/pricing">
-                Upgrade to Pro ($1 Intro)
+                See Pro Plans
               </Link>
             </Button>
           </div>
-          <p className="text-xs text-zinc-500 mt-4">Free plan includes 15 daily references &amp; unlimited moodboards · No card required</p>
+          <p className="text-xs text-zinc-500 mt-4">Free plan includes {ACCESS_LIMITS.free.maxUnlockedReferences} new references per day &amp; unlimited moodboards · No card required</p>
         </div>
       </section>
 

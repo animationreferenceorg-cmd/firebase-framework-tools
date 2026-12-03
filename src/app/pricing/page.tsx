@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ACCESS_LIMITS, getProOffers, GUEST_UNLOCKED_LIMIT } from '@/lib/plans';
 import { PricingPageClient } from '@/components/pricing/PricingPageClient';
 
 export const metadata: Metadata = {
@@ -6,7 +7,7 @@ export const metadata: Metadata = {
   description: 'Compare Free and Pro animator plans. Unlock unlimited reference video study, private boards, side-by-side playblast comparison, and clip downloads.',
   alternates: { canonical: 'https://animationreference.org/pricing' },
   openGraph: {
-    title: 'Animation Reference Pricing | $1 First Month Intro Offer',
+    title: 'Animation Reference Pricing | Free vs Pro Plans',
     description: 'Compare Free and Pro plans for animators. Unlimited reference studies, 24 FPS MP4 downloads, side-by-side playblast comparison, and private boards.',
     url: 'https://animationreference.org/pricing',
     type: 'website',
@@ -22,7 +23,7 @@ const pricingFaqSchema = {
       name: 'What does the Animation Reference Free plan include?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'The Free plan includes 25 free reference clips every day (plus 8 guest views before signup), unlimited public reference boards, frame-by-frame controls, and community uploads. Any clip you have previously opened remains free to rewatch forever.',
+        text: `The Free plan includes ${ACCESS_LIMITS.free.maxUnlockedReferences} new reference clips every day (plus ${GUEST_UNLOCKED_LIMIT} guest views before signup), unlimited public reference boards, frame-by-frame controls, and community uploads. Any clip you have previously opened remains free to rewatch anytime.`,
       },
     },
     {
@@ -30,7 +31,7 @@ const pricingFaqSchema = {
       name: 'What extra features come with Animation Reference Pro?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Pro unlocks unlimited daily reference studies, private encrypted boards for NDA studio projects, 24 FPS MP4 video downloads, synchronized side-by-side playblast compare, and 1-click PureRef contact sheet exports for $5/month (or $1 for your first month).',
+        text: 'Pro unlocks unlimited daily reference studies, private encrypted boards for NDA studio projects, 24 FPS MP4 video downloads, synchronized side-by-side playblast compare, and 1-click PureRef contact sheet exports.',
       },
     },
     {
@@ -62,35 +63,16 @@ const productSchema = {
     '@type': 'Brand',
     name: 'Animation Reference',
   },
-  offers: [
-    {
+  offers: Object.values(getProOffers())
+    .filter((offer) => offer.available)
+    .map((offer) => ({
       '@type': 'Offer',
-      name: 'Pro Monthly Membership (Intro Offer)',
-      price: '1.00',
+      name: offer.interval === 'month' ? 'Pro Monthly Membership' : 'Pro Annual Membership',
+      price: (offer.amountCents / 100).toFixed(2),
       priceCurrency: 'USD',
-      priceValidUntil: '2027-12-31',
       availability: 'https://schema.org/InStock',
       url: 'https://animationreference.org/pricing',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Pro Monthly Membership (Regular)',
-      price: '5.00',
-      priceCurrency: 'USD',
-      priceValidUntil: '2027-12-31',
-      availability: 'https://schema.org/InStock',
-      url: 'https://animationreference.org/pricing',
-    },
-    {
-      '@type': 'Offer',
-      name: 'Pro Annual Membership',
-      price: '45.00',
-      priceCurrency: 'USD',
-      priceValidUntil: '2027-12-31',
-      availability: 'https://schema.org/InStock',
-      url: 'https://animationreference.org/pricing',
-    },
-  ],
+    })),
 };
 
 export default function PricingPage() {

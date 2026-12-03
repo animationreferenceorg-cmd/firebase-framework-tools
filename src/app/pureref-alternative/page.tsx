@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ACCESS_LIMITS, GUEST_UNLOCKED_LIMIT } from '@/lib/plans';
 import Link from 'next/link';
 import { 
   Check, 
@@ -93,7 +94,7 @@ const COMPARISON_ROWS = [
   {
     feature: 'Pricing',
     pureref: 'Desktop pay-what-you-want (local only)',
-    animref: 'Free plan with 15 daily references & unlimited boards; Pro from $1 intro',
+    animref: `Free plan with ${ACCESS_LIMITS.free.maxUnlockedReferences} new references per day & unlimited boards; see current Pro pricing`,
     winner: true,
   },
 ];
@@ -109,11 +110,11 @@ const FAQ = [
   },
   {
     q: 'Is there a free plan?',
-    a: 'Yes. Free accounts get unlimited public moodboards, cloud saves, uploads, and 25 free reference clips every day (plus 8 guest clips before signup). Any video you have already watched remains 100% free to rewatch anytime without consuming quota.',
+    a: `Yes. Free accounts get unlimited public moodboards, cloud saves, uploads, and ${ACCESS_LIMITS.free.maxUnlockedReferences} new reference clips every day (plus ${GUEST_UNLOCKED_LIMIT} guest clips before signup). Any video you have already watched remains free to rewatch anytime without consuming quota.`,
   },
   {
     q: 'What do I get with Pro?',
-    a: 'Pro unlocks unlimited reference studies, private encrypted boards for NDA studio work, 24 FPS MP4 video downloads, synchronized side-by-side playblast comparison, and high-res contact sheet exports for $5/month (or $1 for your first month intro offer).',
+    a: 'Pro unlocks unlimited reference studies, private encrypted boards for NDA studio work, 24 FPS MP4 video downloads, synchronized side-by-side playblast comparison, and high-res contact sheet exports. See the pricing page for current plans.',
   },
 ];
 

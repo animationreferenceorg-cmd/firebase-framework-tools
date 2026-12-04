@@ -140,13 +140,13 @@ export function PricingPageClient() {
   const annualSavingsPct = offers.pro_annual.available
     ? Math.round((1 - offers.pro_annual.amountCents / (offers.pro_monthly.amountCents * 12)) * 100)
     : 0;
-  const { intro, periodLabel, regularPeriodTotalCents, terms } = useIntroOffer();
+  const { intro, periodLabel, savingsPct, terms } = useIntroOffer();
   // The intro offer applies to the monthly plan only.
   const showIntro = Boolean(intro) && selected.interval === 'month';
   const priceLine = selected.interval === 'year'
     ? `Billed ${formatUsd(selected.amountCents)} yearly`
     : showIntro
-      ? `${formatUsd(intro!.amountCents)} total ${periodLabel}, then ${formatUsd(selected.amountCents)}/month · cancel anytime`
+      ? terms
       : `Billed ${formatUsd(selected.amountCents)} monthly · cancel anytime`;
 
   const openPortal = async () => {
@@ -183,14 +183,15 @@ export function PricingPageClient() {
     }
   }, [user, isPro, hasStripePlan]);
 
-  const handleProAction = () => {
+  const handleProAction = (plan = selected.id) => {
     if (hasStripePlan) return openPortal();
     if (isPro) return;
     if (!user) {
-      const target = `/pricing?checkout=${selected.id}`;
+      const target = `/pricing?checkout=${plan}`;
       window.location.assign(`/login?redirect=${encodeURIComponent(target)}`);
       return;
     }
+    setBillingCycle(plan);
     setShowCheckoutModal(true);
   };
 
@@ -201,8 +202,8 @@ export function PricingPageClient() {
       : isPro
         ? 'Pro access active'
         : user
-          ? showIntro ? `Claim ${formatUsd(intro!.amountCents)} ${periodLabel}` : `Upgrade for ${formatUsd(monthlyEquivalent)}/mo`
-          : showIntro ? `Sign in to claim ${formatUsd(intro!.amountCents)} ${periodLabel}` : 'Sign in to upgrade';
+          ? showIntro ? `Claim ${intro!.label}` : `Upgrade for ${formatUsd(monthlyEquivalent)}/mo`
+          : showIntro ? 'Sign in to claim offer' : 'Sign in to upgrade';
 
   return (
     <main className="relative mx-auto max-w-5xl px-4 pb-32 pt-12 text-white md:px-8">
@@ -218,7 +219,7 @@ export function PricingPageClient() {
         </p>
       </header>
 
-      {/* High-Visibility Black Friday Deal Alert Banner on /pricing */}
+      {/* Monthly intro offer */}
       {intro && !isPro && (
         <div className="relative mt-6 overflow-hidden rounded-2xl border-2 border-amber-400/60 bg-gradient-to-r from-amber-500/15 via-purple-900/45 to-amber-500/15 p-4 sm:p-5 shadow-[0_15px_50px_rgba(245,158,11,0.2)]">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -232,25 +233,20 @@ export function PricingPageClient() {
                     {intro.label} · LIVE NOW
                   </span>
                   <span className="text-xs font-bold text-amber-200">
-                    Save {Math.round((1 - intro.amountCents / Math.max(1, regularPeriodTotalCents)) * 100)}% Worldwide
+                    Save {savingsPct}% on introductory months
                   </span>
                 </div>
                 <p className="mt-1 text-sm sm:text-base font-extrabold text-white">
-                  Get {intro.months} full months of Pro for{' '}
-                  <span className="text-amber-300">{formatUsd(intro.amountCents)} total</span>{' '}
-                  <span className="text-zinc-400 line-through font-normal text-xs">{formatUsd(regularPeriodTotalCents)}</span>
-                  <span className="text-zinc-300 font-medium text-xs sm:text-sm"> — then {formatUsd(offers.pro_monthly.amountCents)}/mo · Cancel anytime.</span>
+                  <span className="text-amber-300">{terms}</span>{' '}
+                  <span className="text-zinc-300 font-medium text-xs sm:text-sm">For eligible new Pro monthly subscribers.</span>
                 </p>
               </div>
             </div>
             <Button
-              onClick={() => {
-                setBillingCycle('pro_monthly');
-                handleProAction();
-              }}
+              onClick={() => handleProAction('pro_monthly')}
               className="h-10 shrink-0 rounded-xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-amber-300 hover:to-yellow-200 px-5 text-xs sm:text-sm font-black text-zinc-950 shadow-lg cursor-pointer gap-1.5"
             >
-              <span>Claim {formatUsd(intro.amountCents)} Deal</span>
+              <span>Claim monthly offer</span>
               <ArrowRight className="h-4 w-4" />
             </Button>
           </div>
@@ -309,7 +305,7 @@ export function PricingPageClient() {
               <h2 className="text-base font-bold">Pro</h2>
               {showIntro && (
                 <span className="rounded-full border border-amber-400/45 bg-amber-500/20 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-amber-300">
-                  {intro!.label} · {formatUsd(intro!.amountCents)} {periodLabel}
+                  {intro!.label}
                 </span>
               )}
               {!isFree && <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-[10px] font-bold text-emerald-400">{current.title} · {current.price}</span>}
@@ -318,7 +314,7 @@ export function PricingPageClient() {
               <span className="text-4xl font-black">{formatUsd(showIntro ? intro!.amountCents : monthlyEquivalent)}</span>
               <span className="text-sm text-zinc-400">{showIntro ? periodLabel : '/ month'}</span>
               {showIntro && (
-                <span className="text-xs text-zinc-400 line-through ml-1">{formatUsd(regularPeriodTotalCents)}</span>
+                <span className="text-xs text-zinc-400 line-through ml-1">{formatUsd(selected.amountCents)}/month</span>
               )}
               {(() => {
                 const est = formatLocalCurrencyEstimate(showIntro ? intro!.amountCents : monthlyEquivalent, browserLocale);
@@ -343,7 +339,7 @@ export function PricingPageClient() {
           </div>
           <div className="mt-8">
             <Button
-              onClick={handleProAction}
+              onClick={() => handleProAction()}
               disabled={isPortalLoading || (isPro && !hasStripePlan)}
               className="h-11 w-full gap-2 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 text-sm font-bold hover:from-purple-500 hover:to-indigo-500"
             >
@@ -398,7 +394,7 @@ export function PricingPageClient() {
               <span className="font-bold text-white">Pro</span> · unlimited boards, private uploads, clean exports
             </p>
             <Button
-              onClick={handleProAction}
+              onClick={() => handleProAction()}
               className="h-10 w-full gap-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-sm font-bold hover:from-purple-500 hover:to-indigo-500 sm:w-auto"
             >
               {ctaLabel} <ArrowRight className="h-4 w-4" />

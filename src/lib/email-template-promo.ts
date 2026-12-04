@@ -11,12 +11,12 @@ function esc(value: unknown): string {
 const CDN_LOGO_URL = 'https://firebasestorage.googleapis.com/v0/b/aniamtion-reference.firebasestorage.app/o/site-assets%2Femail%2Flogo-transparent.png?alt=media&token=email-public-token-2026';
 const CDN_BANNER_URL = 'https://firebasestorage.googleapis.com/v0/b/aniamtion-reference.firebasestorage.app/o/site-assets%2Femail%2Fhomepage-announcement.png?alt=media&token=email-public-token-2026';
 
-/** Generates clean, dark-mode, high-converting HTML for the $1 intro offer. */
+/** Generates clean, dark-mode, high-converting HTML for the Christmas offer. */
 export function renderOneDollarPromoHtml(name = 'Animator', customMessage?: string): string {
   const recipient = esc(name || 'Animator');
   const greeting = customMessage
     ? esc(customMessage)
-    : "As an active member of our animation community, we&#39;re giving you an exclusive VIP invite to unlock the complete Animation Reference Pro studio for just $1.00.";
+    : "As an active member of our animation community, we&#39;re giving you our Christmas offer for first-time Pro subscribers: $1/month for three months, then $5/month.";
 
   return `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en">
@@ -103,7 +103,7 @@ export function renderOneDollarPromoHtml(name = 'Animator', customMessage?: stri
 
               <!-- MAIN HEADLINE -->
               <h1 class="hero-title" style="margin: 0 0 14px 0; font-size: 28px; font-weight: 900; line-height: 1.25; color: #ffffff; letter-spacing: -0.5px;">
-                Upgrade Your Shot Polish with Pro for Just <span style="color: #c084fc; text-shadow: 0 0 25px rgba(192, 132, 252, 0.45);">$1.00</span>
+                Upgrade Your Shot Polish with Pro for <span style="color: #c084fc; text-shadow: 0 0 25px rgba(192, 132, 252, 0.45);">$1/mo</span>
               </h1>
 
               <p style="margin: 0 auto; max-width: 480px; font-size: 14px; line-height: 1.6; color: #a1a1aa;">
@@ -136,17 +136,17 @@ export function renderOneDollarPromoHtml(name = 'Animator', customMessage?: stri
                     <table align="center" cellpadding="0" cellspacing="0" border="0" style="margin: 0 auto 8px auto;">
                       <tr>
                         <td style="background: rgba(34, 197, 94, 0.15); border: 1px solid rgba(34, 197, 94, 0.4); border-radius: 6px; padding: 3px 10px;">
-                          <span style="font-size: 10px; font-weight: 800; color: #4ade80; text-transform: uppercase; letter-spacing: 0.5px;">80% Off &bull; Limited Founder Invite</span>
+                          <span style="font-size: 10px; font-weight: 800; color: #4ade80; text-transform: uppercase; letter-spacing: 0.5px;">Christmas Deal &bull; New Pro Members</span>
                         </td>
                       </tr>
                     </table>
 
                     <div style="margin: 10px 0 4px 0;">
                       <span style="font-size: 17px; color: #71717a; text-decoration: line-through; margin-right: 10px; font-weight: 600;">$5.00/mo</span>
-                      <span class="price-huge" style="font-size: 44px; font-weight: 900; color: #4ade80; letter-spacing: -1px; text-shadow: 0 0 20px rgba(74, 222, 128, 0.35);">$1.00</span>
+                      <span class="price-huge" style="font-size: 44px; font-weight: 900; color: #4ade80; letter-spacing: -1px; text-shadow: 0 0 20px rgba(74, 222, 128, 0.35);">$1/mo</span>
                     </div>
                     <div style="font-size: 12px; color: #d4d4d8; font-weight: 500;">
-                      For your first full month of Pro access &bull; Cancel anytime with 1 click
+                      For the first three months, then $5/month &bull; Cancel anytime with 1 click
                     </div>
                   </td>
                 </tr>
@@ -233,7 +233,7 @@ export function renderOneDollarPromoHtml(name = 'Animator', customMessage?: stri
                 <tr>
                   <td align="center" style="border-radius: 14px; background: linear-gradient(135deg, #9333ea 0%, #ec4899 100%); box-shadow: 0 8px 30px rgba(147, 51, 234, 0.5);">
                     <a href="https://animationreference.org/pricing?deal=intro" target="_blank" class="btn-primary" style="display: inline-block; padding: 18px 42px; font-size: 16px; font-weight: 900; color: #ffffff; text-decoration: none; border-radius: 14px; letter-spacing: 0.2px;">
-                      Claim Your $1 Pro Pass &rarr;
+                      See the Christmas Deal &rarr;
                     </a>
                   </td>
                 </tr>
@@ -241,7 +241,7 @@ export function renderOneDollarPromoHtml(name = 'Animator', customMessage?: stri
 
               <!-- Trust Reassurance -->
               <p style="margin: 12px 0 0 0; font-size: 11px; color: #71717a; text-align: center;">
-                🔒 Secure checkout powered by Stripe &bull; $1 for month 1, then $5/mo &bull; Cancel in 1 click anytime
+                🔒 Secure checkout powered by Stripe &bull; $1/mo for 3 months, then $5/mo &bull; Cancel in 1 click anytime
               </p>
             </td>
           </tr>

@@ -15,6 +15,7 @@ export async function GET(request: Request) {
     unsubscribeUrl: 'https://animationreference.org/api/email/unsubscribe?u=preview&t=preview',
     postalAddress: process.env.EMAIL_POSTAL_ADDRESS?.trim() || '[your postal address]',
     introCents: getIntroOffer()?.amountCents ?? null,
+    introMonths: getIntroOffer()?.months,
     regularCents: getProOffers().pro_monthly.amountCents,
   });
   const nav = TEMPLATES.map((t) => `<a href="?template=${t}" style="color:${t === template ? '#fff' : '#a78bfa'};margin-right:12px">${t}</a>`).join('');

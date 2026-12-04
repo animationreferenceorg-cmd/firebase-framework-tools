@@ -119,7 +119,7 @@ const FAQS = [
   },
   {
     q: 'Is the frame-by-frame player free to use?',
-    a: 'Yes! Free guest visitors get 8 references to study, and free registered accounts get 15 daily references with unlimited boards and frame stepping. Upgrading to Pro unlocks unlimited references, side-by-side playblast comparison, private boards, and high-res downloads starting at just $1 for your first month.',
+    a: 'Yes! Free guest visitors get 8 references to study, and free registered accounts get 15 daily references with unlimited boards and frame stepping. Upgrading to Pro unlocks unlimited references, side-by-side playblast comparison, private boards, and high-res downloads with a Pro membership.',
   },
 ];
 
@@ -150,12 +150,6 @@ export default function FrameByFramePlayerPage() {
         price: '0.00',
         priceCurrency: 'USD',
         name: 'Free Plan',
-      },
-      {
-        '@type': 'Offer',
-        price: '1.00',
-        priceCurrency: 'USD',
-        name: 'Pro First Month Intro Offer',
       },
       {
         '@type': 'Offer',
@@ -198,7 +192,7 @@ export default function FrameByFramePlayerPage() {
           </Button>
           <Button asChild variant="outline" size="lg" className="h-14 px-8 rounded-2xl text-base font-semibold border-white/15 bg-white/5 hover:bg-white/10 text-white">
             <Link href="/pricing">
-              Get Pro for $1 Intro Offer
+              See Pro plans
             </Link>
           </Button>
         </div>
@@ -347,7 +341,7 @@ export default function FrameByFramePlayerPage() {
             </Button>
             <Button asChild variant="outline" size="lg" className="h-14 px-8 rounded-2xl text-base font-semibold border-white/20 bg-white/5 hover:bg-white/10 text-white cursor-pointer">
               <Link href="/pricing">
-                Upgrade to Pro ($1 Intro)
+                Explore Pro
               </Link>
             </Button>
           </div>

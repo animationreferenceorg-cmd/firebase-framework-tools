@@ -34,7 +34,7 @@ const FAQS = [
   },
   {
     q: 'Is the Blender add-on free?',
-    a: 'Yes! It is 100% free to download with 15 daily library imports and unlimited imports of your own uploaded references. Pro ($1 first month) unlocks unlimited imports from all AnimRef Moodboards.',
+    a: 'Yes! It is 100% free to download with 15 daily library imports and unlimited imports of your own uploaded references. Pro unlocks unlimited imports from all AnimRef Moodboards.',
   },
 ];
 

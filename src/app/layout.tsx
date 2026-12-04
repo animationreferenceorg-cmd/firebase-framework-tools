@@ -105,13 +105,6 @@ const softwareApplicationSchema = {
     },
     {
       '@type': 'Offer',
-      price: '1.00',
-      priceCurrency: 'USD',
-      name: 'Pro First Month Intro Offer',
-      description: '$1 intro offer for your first month of Pro. Unlimited 4K reference study, playblast compare, and downloads.',
-    },
-    {
-      '@type': 'Offer',
       price: '5.00',
       priceCurrency: 'USD',
       name: 'Pro Monthly Membership',

@@ -2,37 +2,17 @@
 
 import React, { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, Check, Clock, Lock, Sparkles, X, Zap } from 'lucide-react';
+import { ArrowRight, Check, Lock, Sparkles, X, Zap } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { useAuth } from '@/hooks/use-auth';
 import { useUser } from '@/hooks/use-user';
 import { useIntroOffer } from '@/hooks/use-intro-offer';
-import { formatUsd, getEntitlements } from '@/lib/plans';
+import { getEntitlements } from '@/lib/plans';
 import { CustomCheckoutModal } from '@/components/checkout/CustomCheckoutModal';
 import { track } from '@/lib/analytics';
 
-const POPUP_DISMISS_KEY = 'animref:bf-popup-2026-dismissed';
 const POPUP_COOLDOWN_MS = 24 * 60 * 60 * 1000; // Re-show at most once every 24h if dismissed
 const POPUP_DELAY_MS = 1200;
-
-// Black Friday / Cyber Week window end (rolling 4-day end-of-event target in local time if past Dec 3)
-function getCountdownParts(nowMs: number) {
-  const year = new Date(nowMs).getFullYear();
-  // Cyber Tuesday midnight local time (Dec 2 23:59:59)
-  const target = new Date(year, 11, 2, 23, 59, 59).getTime();
-  let diff = target - nowMs;
-  if (diff <= 0) {
-    // Fallback rolling 24h cycle so countdown stays clean if promo stays active past Cyber Week
-    const endOfDay = new Date(nowMs);
-    endOfDay.setHours(23, 59, 59, 999);
-    diff = Math.max(0, endOfDay.getTime() - nowMs);
-  }
-  const days = Math.floor(diff / (24 * 3600 * 1000));
-  const hours = Math.floor((diff % (24 * 3600 * 1000)) / (3600 * 1000));
-  const mins = Math.floor((diff % (3600 * 1000)) / (60 * 1000));
-  const secs = Math.floor((diff % (60 * 1000)) / 1000);
-  return { days, hours, mins, secs };
-}
 
 const HIGHLIGHTS = [
   'Unlimited reference library & 24 FPS MP4 downloads',
@@ -41,15 +21,15 @@ const HIGHLIGHTS = [
   'Full AnimRef Drawover, Storyboard & 2D Animation Studio',
 ];
 
-export function BlackFridayPopup() {
+export function SeasonalIntroPopup() {
   const pathname = usePathname();
   const { user } = useAuth();
   const { userProfile, loading } = useUser();
-  const { intro, periodLabel, regularCents, regularPeriodTotalCents } = useIntroOffer();
+  const { intro, shortPrice, summary, savingsPct } = useIntroOffer();
 
   const [open, setOpen] = useState(false);
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
+  const dismissKey = intro ? `animref:seasonal-popup:${intro.label}:${intro.amountCents}:${intro.months}` : null;
 
   const isExcludedRoute =
     pathname.startsWith('/login') ||
@@ -62,10 +42,10 @@ export function BlackFridayPopup() {
   const isAlreadyPaid = Boolean(user && userProfile && getEntitlements(userProfile).access !== 'free');
 
   useEffect(() => {
-    if (loading || !intro || isExcludedRoute || isAlreadyPaid) return;
+    if (loading || !dismissKey || isExcludedRoute || isAlreadyPaid) return;
 
     try {
-      const dismissedAt = localStorage.getItem(POPUP_DISMISS_KEY);
+      const dismissedAt = localStorage.getItem(dismissKey);
       if (dismissedAt) {
         const ts = parseInt(dismissedAt, 10);
         if (!Number.isNaN(ts) && Date.now() - ts < POPUP_COOLDOWN_MS) {
@@ -81,15 +61,7 @@ export function BlackFridayPopup() {
     }, POPUP_DELAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [loading, intro, isExcludedRoute, isAlreadyPaid, pathname]);
-
-  // Live 1-second countdown ticker while popup is open
-  useEffect(() => {
-    if (!open) return;
-    setNowMs(Date.now());
-    const id = window.setInterval(() => setNowMs(Date.now()), 1000);
-    return () => window.clearInterval(id);
-  }, [open]);
+  }, [loading, dismissKey, isExcludedRoute, isAlreadyPaid, pathname]);
 
   // Esc key closes popup
   useEffect(() => {
@@ -100,17 +72,17 @@ export function BlackFridayPopup() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
+  }, [open, dismissKey]);
 
   const handleDismiss = () => {
     setOpen(false);
     try {
-      localStorage.setItem(POPUP_DISMISS_KEY, Date.now().toString());
+      if (dismissKey) localStorage.setItem(dismissKey, Date.now().toString());
     } catch {}
   };
 
   const handleClaim = () => {
-    track('upgrade_prompt_clicked', { trigger: 'black_friday_popup', source: 'global_modal' });
+    track('upgrade_prompt_clicked', { trigger: 'seasonal_intro_popup', source: 'global_modal' });
     handleDismiss();
     if (!user) {
       const target = '/pricing?checkout=pro_monthly';
@@ -120,18 +92,13 @@ export function BlackFridayPopup() {
     setShowCheckoutModal(true);
   };
 
-  const countdown = getCountdownParts(nowMs);
-  const savingsPct = intro
-    ? Math.round((1 - intro.amountCents / Math.max(1, regularPeriodTotalCents)) * 100)
-    : 93;
-
   return (
     <>
-      {open && intro && (
+      {open && intro && !isExcludedRoute && !isAlreadyPaid && (
         <div
           role="dialog"
           aria-modal="true"
-          aria-labelledby="bf-popup-title"
+          aria-labelledby="seasonal-popup-title"
           onClick={handleDismiss}
           className="fixed inset-0 z-[9998] flex items-center justify-center bg-black/75 p-4 backdrop-blur-md animate-in fade-in duration-200"
         >
@@ -146,7 +113,7 @@ export function BlackFridayPopup() {
             <button
               type="button"
               onClick={handleDismiss}
-              aria-label="Close Black Friday offer"
+              aria-label="Close offer"
               className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-white/5 text-zinc-400 hover:bg-white/15 hover:text-white transition-colors cursor-pointer"
             >
               <X className="h-4 w-4" />
@@ -160,43 +127,22 @@ export function BlackFridayPopup() {
               </div>
 
               <h2
-                id="bf-popup-title"
+                id="seasonal-popup-title"
                 className="mt-3.5 text-2xl sm:text-3xl font-black tracking-tight text-white leading-tight"
               >
                 Unlock Full Pro Access for{' '}
                 <span className="bg-gradient-to-r from-amber-300 via-yellow-200 to-amber-400 bg-clip-text text-transparent">
-                  {formatUsd(intro.amountCents)} {periodLabel}
+                  {shortPrice}
                 </span>
               </h2>
 
               <p className="mt-2 text-xs sm:text-sm text-zinc-300 max-w-md">
-                Our biggest deal of the year for all 19,000+ animators. Full unlimited Pro access worldwide.
+                Available to eligible new Pro monthly subscribers.
               </p>
 
-              {/* Big Price Callout Box */}
-              <div className="mt-4 w-full rounded-2xl border border-amber-400/30 bg-black/45 px-5 py-4 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div className="flex items-baseline gap-2">
-                  <span className="text-4xl sm:text-5xl font-black text-amber-300 tracking-tight">
-                    {formatUsd(intro.amountCents)}
-                  </span>
-                  <div className="text-left leading-tight">
-                    <div className="text-xs font-extrabold text-white">{periodLabel} total</div>
-                    <div className="text-[11px] text-zinc-400">
-                      <span className="line-through mr-1">{formatUsd(regularPeriodTotalCents)}</span>
-                      then {formatUsd(regularCents)}/mo
-                    </div>
-                  </div>
-                </div>
-
-                {/* Live Countdown */}
-                <div className="flex items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 font-mono text-[11px] text-zinc-200">
-                  <Clock className="h-3.5 w-3.5 text-amber-400 shrink-0" />
-                  <span className="font-bold text-white">
-                    {countdown.days > 0 ? `${countdown.days}d ` : ''}
-                    {String(countdown.hours).padStart(2, '0')}h:{String(countdown.mins).padStart(2, '0')}m:{String(countdown.secs).padStart(2, '0')}s
-                  </span>
-                </div>
-              </div>
+              <p className="mt-4 w-full rounded-2xl border border-amber-400/30 bg-black/45 px-4 py-3 text-sm font-semibold text-zinc-200">
+                {summary}
+              </p>
 
               {/* Perks */}
               <ul className="mt-4 w-full space-y-2 text-left text-xs sm:text-[13px] text-zinc-200">
@@ -216,7 +162,7 @@ export function BlackFridayPopup() {
                 className="mt-5 h-12 w-full rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 hover:from-amber-300 hover:to-yellow-200 text-zinc-950 font-black text-sm sm:text-base shadow-[0_12px_35px_rgba(245,158,11,0.35)] transition-all hover:scale-[1.01] cursor-pointer gap-2"
               >
                 <Sparkles className="h-4 w-4 fill-zinc-950" />
-                <span>Claim {formatUsd(intro.amountCents)} {periodLabel} Now</span>
+                <span>Claim offer</span>
                 <ArrowRight className="h-4 w-4" />
               </Button>
 
@@ -241,7 +187,7 @@ export function BlackFridayPopup() {
         open={showCheckoutModal}
         onOpenChange={setShowCheckoutModal}
         initialPlan="pro_monthly"
-        source="black_friday_popup"
+        source="seasonal_intro_popup"
       />
     </>
   );

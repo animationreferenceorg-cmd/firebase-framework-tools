@@ -84,7 +84,7 @@ export default function ReflixAlternativePage() {
         <ul className="mx-auto mt-4 inline-flex flex-col gap-1 text-left text-sm text-zinc-300">
           <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-400" />Free forever plan, no card needed</li>
           <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-400" />Unlimited public boards and uploads</li>
-          <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-400" />Pro from $1 for your first month</li>
+          <li className="flex items-center gap-2"><Check className="h-4 w-4 text-emerald-400" />Optional Pro membership</li>
         </ul>
         <div className="mt-6">
           <Link href="/login?redirect=/home&source=reflix" className="inline-flex items-center gap-2 rounded-xl bg-purple-600 px-6 py-3 font-bold text-white hover:bg-purple-500">Get started free <ArrowRight className="h-4 w-4" /></Link>

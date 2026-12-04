@@ -498,7 +498,7 @@ export function HomeStudioBento({ videos, onSelectPack, onOpenPricing }: HomeStu
 
           <div className="relative z-10 space-y-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/15 px-2.5 py-0.5 text-[10px] font-black uppercase tracking-wider text-amber-200">
-              Pro · $1 First Month
+              Explore Pro
             </span>
             <h3 className="text-lg font-black text-white leading-snug">
               Unlimited Moodboards &amp; 3D Sync
@@ -515,7 +515,7 @@ export function HomeStudioBento({ videos, onSelectPack, onOpenPricing }: HomeStu
               className="flex-1 h-9 rounded-xl bg-gradient-to-r from-violet-600 to-fuchsia-600 hover:from-violet-500 hover:to-fuchsia-500 text-white text-xs font-extrabold gap-1.5 cursor-pointer"
             >
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              <span>Unlock Pro · $1</span>
+              <span>Explore Pro</span>
             </Button>
             <Link href="/moodboard">
               <Button variant="outline" className="h-9 rounded-xl border-white/15 bg-white/5 hover:bg-white/10 text-zinc-100 text-xs font-bold cursor-pointer">

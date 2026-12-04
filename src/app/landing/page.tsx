@@ -515,7 +515,7 @@ export default function LandingPage() {
                         <div className="space-y-3">
                             <h4 className="text-xs font-bold uppercase tracking-wider text-white">Platform</h4>
                             <ul className="space-y-2 text-xs text-zinc-400">
-                                <li><Link href="/pricing" className="text-purple-300 hover:text-purple-200 font-semibold transition-colors">Pricing ($1 Intro)</Link></li>
+                                <li><Link href="/pricing" className="text-purple-300 hover:text-purple-200 font-semibold transition-colors">Pricing</Link></li>
                                 <li><Link href="/feedback" className="hover:text-white transition-colors">Send Feedback</Link></li>
                                 <li><Link href="/dmca" className="hover:text-white transition-colors">DMCA Guidelines</Link></li>
                                 <li><Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link></li>

@@ -4,7 +4,7 @@ import { getFirestore } from '@/lib/firebase-admin';
 import { apiErrorResponse, requireFirebaseUser } from '@/lib/api-auth';
 import { buildCheckoutSessionParams, CheckoutPlanError, priceForCheckout } from '@/lib/checkout';
 import { publicOrigin } from '@/lib/site-origin';
-import { PUBLIC_CONFIG_DEFAULTS, withDefault } from '@/lib/public-config';
+import { ensureChristmasCoupon } from '@/lib/christmas-coupon';
 import { getIntroOffer } from '@/lib/plans';
 
 /**
@@ -16,7 +16,7 @@ export async function POST(req: NextRequest) {
         const identity = await requireFirebaseUser(req);
         const { plan, embedded } = await req.json().catch(() => ({}));
         // Validate before touching Stripe.
-        priceForCheckout(plan);
+        const checkout = priceForCheckout(plan);
 
         const stripe = getStripe();
         const db = getFirestore();
@@ -35,19 +35,14 @@ export async function POST(req: NextRequest) {
             await userRef.set({ stripeCustomerId: customerId }, { merge: true });
         }
 
-        // Intro / Black Friday deal ($1 for 3 months, then $5/mo) only for people who
-        // have never had a subscription on this customer, checked against Stripe so
-        // cancel-and-resubscribe can't claim it again.
+        // Never discount existing or returning subscribers. A failed coupon check
+        // fails checkout instead of silently charging the regular first-month price.
         const activeIntro = getIntroOffer();
-        const configuredCoupon = withDefault(process.env.STRIPE_PRO_INTRO_COUPON_ID, PUBLIC_CONFIG_DEFAULTS.STRIPE_PRO_INTRO_COUPON_ID);
-        const introCouponId = configuredCoupon !== 'none' && activeIntro && activeIntro.months === 1 ? configuredCoupon : null;
         let eligibleCoupon: string | null = null;
-        let eligibleIntroOffer = null;
-        if (activeIntro && plan === 'pro_monthly') {
+        if (activeIntro && checkout.plan === 'pro_monthly') {
             const previous = await stripe.subscriptions.list({ customer: customerId, status: 'all', limit: 1 });
             if (previous.data.length === 0) {
-                eligibleIntroOffer = activeIntro;
-                if (introCouponId) eligibleCoupon = introCouponId;
+                eligibleCoupon = await ensureChristmasCoupon(stripe, checkout.priceId, activeIntro);
             }
         }
 
@@ -59,7 +54,6 @@ export async function POST(req: NextRequest) {
                 origin: publicOrigin(req.headers),
                 embedded: Boolean(embedded),
                 introCouponId: eligibleCoupon,
-                introOffer: eligibleIntroOffer,
             })
         );
 
@@ -81,7 +75,7 @@ export async function POST(req: NextRequest) {
             console.warn('[Checkout] Could not record checkout session in Firestore:', dbErr);
         }
 
-        const responseData: Record<string, any> = { url: session.url };
+        const responseData: Record<string, any> = { url: session.url, introOfferApplied: Boolean(eligibleCoupon) };
         if (session.client_secret) {
             responseData.clientSecret = session.client_secret;
         }

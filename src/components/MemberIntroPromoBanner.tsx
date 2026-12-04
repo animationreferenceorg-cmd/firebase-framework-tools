@@ -7,17 +7,19 @@ import { useIntroOffer } from '@/hooks/use-intro-offer';
 import { PricingDialog } from '@/components/PricingDialog';
 import { track } from '@/lib/analytics';
 
-const DISMISS_KEY = 'animref:black-friday-2026-dismissed';
 const DISMISS_DURATION_MS = 3 * 24 * 60 * 60 * 1000; // 3 days
 
 export function MemberIntroPromoBanner() {
   const { intro, terms } = useIntroOffer();
+  const dismissKey = intro ? `animref:intro-banner:${intro.label}:${intro.amountCents}:${intro.months}` : null;
   const [dismissed, setDismissed] = useState(true);
   const [showPricing, setShowPricing] = useState(false);
 
   useEffect(() => {
+    setDismissed(true);
+    if (!dismissKey) return;
     try {
-      const stored = localStorage.getItem(DISMISS_KEY);
+      const stored = localStorage.getItem(dismissKey);
       if (!stored) {
         setDismissed(false);
       } else {
@@ -29,7 +31,7 @@ export function MemberIntroPromoBanner() {
     } catch {
       setDismissed(false);
     }
-  }, []);
+  }, [dismissKey]);
 
   // Display for guests and signed-in free users when the intro offer is active
   if (!intro || dismissed) {
@@ -39,7 +41,7 @@ export function MemberIntroPromoBanner() {
   const handleDismiss = () => {
     setDismissed(true);
     try {
-      localStorage.setItem(DISMISS_KEY, Date.now().toString());
+      if (dismissKey) localStorage.setItem(dismissKey, Date.now().toString());
     } catch {}
   };
 

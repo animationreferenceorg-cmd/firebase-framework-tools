@@ -358,7 +358,7 @@ Flip playback between 1s and 2s, then flip between the first and last frames of 
 
 Photoshop runs on a subscription, so your baseline cost recurs every month whether you animate or not. Plugins are typically one-time purchases, which is cheaper long-term if Photoshop already covers your frame stepping, onion skinning, and export needs. Dedicated tools split between one-time licenses and subscriptions. 
 
-Our platform is $5/mo Pro with a $1 intro price, and the reference and study features sit on a free tier, so frame-by-frame study of sakuga clips costs nothing to start.
+Our platform is $5/mo for Pro, and the reference and study features sit on a free tier, so frame-by-frame study of sakuga clips costs nothing to start.
 
 ### Free options for students
 

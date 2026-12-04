@@ -64,7 +64,7 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
     const hasStripePlan = !isFree && (entitlements.access === 'pro' || entitlements.access === 'tier1' || entitlements.access === 'tier2');
 
     const selected = offers[billingCycle].available ? offers[billingCycle] : offers.pro_monthly;
-    const { intro, periodLabel, regularPeriodTotalCents, terms } = useIntroOffer();
+    const { intro, periodLabel, terms } = useIntroOffer();
     const showIntro = Boolean(intro) && selected.interval === 'month';
     const monthlyEquivalent = selected.interval === 'year' ? Math.round(selected.amountCents / 12) : selected.amountCents;
     const annualSavingsPct = offers.pro_annual.available
@@ -97,7 +97,7 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
         }
     };
 
-    const handleProAction = () => {
+    const handleProAction = (plan = selected.id) => {
         if (isPro && !hasStripePlan) {
             onOpenChange?.(false);
             return;
@@ -108,11 +108,12 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
         }
         if (!user) {
             onOpenChange?.(false);
-            const target = `/pricing?checkout=${selected.id}`;
+            const target = `/pricing?checkout=${plan}`;
             window.location.assign(`/login?redirect=${encodeURIComponent(target)}`);
             return;
         }
         onOpenChange?.(false);
+        setBillingCycle(plan);
         setShowCheckoutModal(true);
     };
 
@@ -147,7 +148,7 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
                         </DialogDescription>
                     </DialogHeader>
 
-                    {/* High-Visibility Black Friday Alert inside Upgrade Dialog */}
+                    {/* Monthly intro offer */}
                     {intro && !isPro && (
                         <div className="rounded-2xl border border-amber-400/50 bg-gradient-to-r from-amber-500/15 via-purple-900/45 to-amber-500/15 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
                             <div className="flex items-center gap-2.5 text-left">
@@ -155,20 +156,16 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
                                     {intro.label}
                                 </span>
                                 <p className="text-xs font-bold text-white">
-                                    <span className="text-amber-300">{formatUsd(intro.amountCents)} {periodLabel}</span>{' '}
-                                    <span className="text-zinc-400 line-through">{formatUsd(regularPeriodTotalCents)}</span>{' '}
-                                    · then {formatUsd(offers.pro_monthly.amountCents)}/mo · Cancel anytime
+                                    <span className="text-amber-300">{terms}</span>{' '}
+                                    For eligible new Pro monthly subscribers.
                                 </p>
                             </div>
                             <Button
                                 size="sm"
-                                onClick={() => {
-                                    setBillingCycle('pro_monthly');
-                                    handleProAction();
-                                }}
+                                onClick={() => handleProAction('pro_monthly')}
                                 className="h-8 shrink-0 rounded-xl bg-amber-400 hover:bg-amber-300 text-zinc-950 font-black text-xs px-3.5 cursor-pointer gap-1"
                             >
-                                <span>Claim {formatUsd(intro.amountCents)} Deal</span>
+                                <span>Claim monthly offer</span>
                                 <ArrowRight className="h-3.5 w-3.5" />
                             </Button>
                         </div>
@@ -288,7 +285,7 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
                                             <h3 className="text-base font-bold text-white">Pro</h3>
                                             {showIntro && (
                                                 <span className="text-[10px] font-black text-amber-300 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/45 uppercase tracking-wide">
-                                                    {intro!.label} · {formatUsd(intro!.amountCents)} {periodLabel}
+                                                    {intro!.label}
                                                 </span>
                                             )}
                                             {!isFree && (
@@ -310,7 +307,7 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
                                                 </span>
                                                 {showIntro && selected.interval === 'month' && (
                                                     <span className="text-xs text-zinc-400 line-through">
-                                                        {formatUsd(regularPeriodTotalCents)}
+                                                        {formatUsd(selected.amountCents)}/month
                                                     </span>
                                                 )}
                                                 {selected.interval === 'year' && (
@@ -323,7 +320,7 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
                                                 {selected.interval === 'year'
                                                     ? `Billed annually at ${formatUsd(selected.amountCents)}/year (${formatUsd(monthlyEquivalent)}/mo)`
                                                     : showIntro
-                                                        ? `${formatUsd(intro!.amountCents)} total ${periodLabel}, then ${formatUsd(selected.amountCents)}/mo · Cancel anytime in 1 click`
+                                                        ? terms
                                                         : `Billed monthly at ${formatUsd(selected.amountCents)}/mo · Cancel anytime in 1 click`}
                                             </p>
                                         </div>
@@ -340,7 +337,7 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
 
                                     <div>
                                         <Button
-                                            onClick={handleProAction}
+                                            onClick={() => handleProAction()}
                                             disabled={busy}
                                             className="w-full h-11 text-xs sm:text-sm font-bold rounded-xl shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 bg-gradient-to-r from-purple-600 via-pink-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-purple-500/30"
                                         >
@@ -351,7 +348,7 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
                                             ) : isPro ? (
                                                 'Pro access active'
                                             ) : (
-                                                <><span>{showIntro ? `Claim ${formatUsd(intro!.amountCents)} ${periodLabel}` : 'Upgrade to Pro'}</span><ArrowRight className="h-4 w-4" /></>
+                                                <><span>{showIntro ? 'Claim monthly offer' : 'Upgrade to Pro'}</span><ArrowRight className="h-4 w-4" /></>
                                             )}
                                         </Button>
                                         <p className="text-[10px] text-center text-zinc-400 mt-2 flex items-center justify-center gap-1">
@@ -509,7 +506,7 @@ export function PricingDialog({ children, open: openProp, onOpenChange: onOpenCh
                                             </td>
                                             <td className="p-3 text-center bg-purple-950/20 border-l border-purple-500/20">
                                                 <Button
-                                                    onClick={handleProAction}
+                                                    onClick={() => handleProAction()}
                                                     disabled={busy}
                                                     size="sm"
                                                     className="w-full text-xs font-bold rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-md shadow-purple-500/25"

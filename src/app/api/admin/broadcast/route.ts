@@ -61,7 +61,7 @@ export async function POST(request: NextRequest) {
     const template = body.template || 'one_dollar_promo'; // 'one_dollar_promo' | 'custom'
     const subject = typeof body.subject === 'string' && body.subject.trim()
       ? body.subject.trim()
-      : '⚡ Special Animator Offer: Get Pro for $1 (Normally $5/mo)';
+      : 'Christmas Deal: $1/mo for 3 months, then $5/mo';
     const customMessage = typeof body.customMessage === 'string' ? body.customMessage.trim() : undefined;
     const customHtml = typeof body.customHtml === 'string' ? body.customHtml : '';
 

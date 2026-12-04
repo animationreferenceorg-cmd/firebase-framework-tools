@@ -31,7 +31,7 @@ export default function BroadcastAdminPage() {
   // Form states
   const [segment, setSegment] = useState<'free' | 'pro' | 'all'>('free');
   const [template, setTemplate] = useState<'one_dollar_promo' | 'instagram_follow' | 'custom'>('one_dollar_promo');
-  const [subject, setSubject] = useState('Your Animation Reference Pro pass is ready');
+  const [subject, setSubject] = useState('See the current Animation Reference Pro offer');
   const [customMessage, setCustomMessage] = useState('');
   const [testEmail, setTestEmail] = useState('');
   const [scheduleMode, setScheduleMode] = useState<'staggered_6am' | 'immediate'>('staggered_6am');
@@ -257,7 +257,7 @@ export default function BroadcastAdminPage() {
                   type="button"
                   onClick={() => {
                     setTemplate('one_dollar_promo');
-                    setSubject('Your Animation Reference Pro pass is ready');
+                    setSubject('See the current Animation Reference Pro offer');
                   }}
                   className={`p-3 rounded-xl border text-left transition-all cursor-pointer ${
                     template === 'one_dollar_promo'
@@ -265,8 +265,8 @@ export default function BroadcastAdminPage() {
                       : 'border-white/10 bg-white/5 hover:bg-white/10'
                   }`}
                 >
-                  <div className="text-xs font-bold text-purple-300">💎 $1 Pro Founder Pass</div>
-                  <div className="text-[11px] text-zinc-400 mt-1">High-converting $1 first month upgrade invite.</div>
+                  <div className="text-xs font-bold text-purple-300">Seasonal Pro Offer</div>
+                  <div className="text-[11px] text-zinc-400 mt-1">Invite eligible new Pro monthly subscribers to the current offer.</div>
                 </button>
 
                 <button

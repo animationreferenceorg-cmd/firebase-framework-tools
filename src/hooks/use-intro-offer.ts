@@ -2,13 +2,16 @@
 
 import { useMemo } from 'react';
 import { useUser } from './use-user';
+import { useAuth } from './use-auth';
 import { formatUsd, getIntroOffer, getProOffers, isIntroEligible } from '@/lib/plans';
 
 /** The monthly intro offer for guests and eligible accounts. */
 export function useIntroOffer() {
   const { userProfile, loading } = useUser();
+  const { user } = useAuth();
   const offer = useMemo(() => getIntroOffer(), []);
-  const intro = !loading && isIntroEligible(userProfile) ? offer : null;
+  // Render the public offer for guests; signed-in users wait for eligibility.
+  const intro = (!user || !loading) && isIntroEligible(userProfile) ? offer : null;
   const regularCents = getProOffers().pro_monthly.amountCents;
   const regular = formatUsd(regularCents);
   const months = intro?.months ?? 1;

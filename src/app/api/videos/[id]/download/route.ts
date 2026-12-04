@@ -48,7 +48,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
         throw new ApiError(
           402,
           'PRO_REQUIRED',
-          `You've used all ${FREE_PLUGIN_DAILY_IMPORTS} free daily reference imports. Upgrade to Pro ($1 first month) for unlimited imports.`
+          `You've used all ${FREE_PLUGIN_DAILY_IMPORTS} free daily reference imports. Upgrade to Pro for unlimited imports.`
         );
       }
       await db.collection('users').doc(identity.uid).set(

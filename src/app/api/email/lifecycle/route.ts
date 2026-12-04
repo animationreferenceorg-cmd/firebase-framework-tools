@@ -145,6 +145,7 @@ export async function POST(request: NextRequest) {
         unsubscribeUrl,
         postalAddress,
         introCents: account.introEligible && intro ? intro.amountCents : null,
+        introMonths: intro?.months,
         regularCents,
       });
       const result = await resend!.emails.send({

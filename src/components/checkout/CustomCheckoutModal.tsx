@@ -51,6 +51,7 @@ export function CustomCheckoutModal({
     const { toast } = useToast();
 
     const [selectedPlan, setSelectedPlan] = useState<CheckoutPlanId>(initialPlan);
+    const [confirmedIntroPlan, setConfirmedIntroPlan] = useState<CheckoutPlanId | null>(null);
     const [clientSecret, setClientSecret] = useState<string | null>(null);
     const [fallbackUrl, setFallbackUrl] = useState<string | null>(null);
     const [isLoading, setIsLoading] = useState(false);
@@ -73,8 +74,8 @@ export function CustomCheckoutModal({
     const keyConfigured = true;
 
     const activeOffer = offers[selectedPlan].available ? offers[selectedPlan] : offers.pro_monthly;
-    const { intro } = useIntroOffer();
-    const showIntro = Boolean(intro) && activeOffer.interval === 'month';
+    const { intro, periodLabel, terms } = useIntroOffer();
+    const showIntro = Boolean(intro) && activeOffer.interval === 'month' && confirmedIntroPlan === selectedPlan && !isLoading && !error;
     const monthlyEquivalent = activeOffer.interval === 'year'
         ? Math.round(activeOffer.amountCents / 12)
         : activeOffer.amountCents;
@@ -99,6 +100,7 @@ export function CustomCheckoutModal({
     useEffect(() => {
         if (!open) {
             setClientSecret(null);
+            setConfirmedIntroPlan(null);
             setError(null);
             return;
         }
@@ -120,6 +122,7 @@ export function CustomCheckoutModal({
             setIsLoading(true);
             setError(null);
             setClientSecret(null);
+            setConfirmedIntroPlan(null);
             setFallbackUrl(null);
 
             try {
@@ -145,6 +148,7 @@ export function CustomCheckoutModal({
                     throw new Error(data.message || 'Unable to initialize checkout session.');
                 }
 
+                if (data.introOfferApplied === true) setConfirmedIntroPlan(selectedPlan);
                 if (data.clientSecret) {
                     setClientSecret(data.clientSecret);
                 }
@@ -241,14 +245,14 @@ export function CustomCheckoutModal({
                             <div className="p-4 rounded-2xl bg-gradient-to-b from-purple-950/40 to-black/60 border border-purple-500/40 space-y-1">
                                 {showIntro && (
                                     <div className="inline-flex items-center gap-1 rounded-full border border-pink-400/40 bg-pink-500/20 px-2 py-0.5 text-[10px] font-bold text-pink-300 mb-1">
-                                        Special Intro Offer: $1 First Month
+                                        {intro!.label}
                                     </div>
                                 )}
                                 <div className="flex items-baseline gap-1.5">
                                     <span className="text-3xl font-black text-white">
                                         {formatUsd(showIntro ? intro!.amountCents : monthlyEquivalent)}
                                     </span>
-                                    <span className="text-xs text-zinc-400 font-medium">{showIntro ? 'first month' : '/ month'}</span>
+                                    <span className="text-xs text-zinc-400 font-medium">{showIntro ? periodLabel : '/ month'}</span>
                                     {showIntro && (
                                         <span className="text-xs text-zinc-400 line-through ml-1">{formatUsd(activeOffer.amountCents)}</span>
                                     )}
@@ -257,7 +261,7 @@ export function CustomCheckoutModal({
                                     {selectedPlan === 'pro_annual'
                                         ? `Billed annually at ${formatUsd(offers.pro_annual.amountCents)}/year`
                                         : showIntro
-                                            ? `Then ${formatUsd(activeOffer.amountCents)}/month. Cancel anytime.`
+                                            ? terms
                                             : 'Billed monthly. Cancel anytime.'}
                                 </p>
                             </div>
@@ -340,10 +344,10 @@ export function CustomCheckoutModal({
                                 </div>
                                 <div className="space-y-2">
                                     <h3 className="text-xl sm:text-2xl font-black text-white">
-                                        Wait! Don't leave your $1 Pro pass behind
+                                        Your monthly offer is still available
                                     </h3>
                                     <p className="text-xs sm:text-sm text-zinc-300 max-w-sm mx-auto leading-relaxed">
-                                        Get instant access to unlimited 4K reference scrubbing, side-by-side comparison, and private boards for just <strong className="text-emerald-400">$1.00 today</strong>.
+                                        <strong className="text-emerald-400">{terms}</strong>
                                     </p>
                                 </div>
 
@@ -352,7 +356,7 @@ export function CustomCheckoutModal({
                                         onClick={() => setShowExitIntent(false)}
                                         className="w-full h-12 rounded-xl bg-gradient-to-r from-purple-600 via-pink-600 to-purple-600 hover:from-purple-500 hover:to-pink-500 text-white font-black text-sm shadow-xl shadow-purple-900/50 cursor-pointer"
                                     >
-                                        Claim My $1 First Month &amp; Continue →
+                                        Continue to checkout →
                                     </Button>
                                     <button
                                         type="button"
@@ -362,7 +366,7 @@ export function CustomCheckoutModal({
                                         }}
                                         className="text-xs text-zinc-500 hover:text-zinc-400 underline underline-offset-4 cursor-pointer"
                                     >
-                                        No thanks, I'll pay full price later
+                                        Close checkout
                                     </button>
                                 </div>
                             </div>

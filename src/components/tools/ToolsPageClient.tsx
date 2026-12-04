@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { trackPluginDownload } from '@/lib/plugin-analytics';
+import { useIntroOffer } from '@/hooks/use-intro-offer';
 
 type HostTab = 'maya' | 'blender';
 
@@ -113,6 +114,7 @@ const WORKFLOW_STEPS = [
 ];
 
 export function ToolsPageClient() {
+  const { intro, shortPrice, summary } = useIntroOffer();
   const [heroHost, setHeroHost] = useState<HostTab>('maya');
   const active = HOST_DATA[heroHost];
 
@@ -287,8 +289,7 @@ export function ToolsPageClient() {
                   <h3 className="text-lg font-black text-white">AnimationReference Pro</h3>
                 </div>
                 <div className="text-right">
-                  <div className="text-2xl font-black text-emerald-300">$1</div>
-                  <div className="text-[10px] text-zinc-400 font-semibold">first month · then $5/mo</div>
+                  <div className="max-w-48 text-sm font-black text-emerald-300">{intro ? summary : shortPrice}</div>
                 </div>
               </div>
 
@@ -315,7 +316,7 @@ export function ToolsPageClient() {
             <Link href="/pricing" className="relative z-10 block">
               <Button className="w-full h-11 rounded-xl bg-gradient-to-r from-violet-600 via-fuchsia-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-xs font-extrabold gap-2 shadow-lg shadow-violet-900/40 cursor-pointer">
                 <Sparkles className="h-4 w-4" />
-                <span>Unlock Unlimited Moodboard Imports — $1 First Month</span>
+                <span>Unlock Unlimited Moodboard Imports</span>
                 <ArrowRight className="h-4 w-4" />
               </Button>
             </Link>
@@ -441,7 +442,7 @@ export function ToolsPageClient() {
           <Link href="/pricing">
             <Button className="rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold gap-1.5 cursor-pointer">
               <Film className="h-3.5 w-3.5" />
-              <span>Go Pro ($1 First Month)</span>
+              <span>View Pro plans</span>
             </Button>
           </Link>
         </div>

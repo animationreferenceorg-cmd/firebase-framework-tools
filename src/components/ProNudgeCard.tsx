@@ -45,7 +45,7 @@ export function ProNudgeCard({ onDismiss }: { onDismiss: () => void }) {
             onClick={() => setShowPricing(true)}
             className="rounded-lg bg-purple-600 px-3 py-1.5 text-xs font-bold transition-colors hover:bg-purple-500 cursor-pointer"
           >
-            {intro ? 'Claim $1 Pass' : 'See Pro'}
+            {intro ? 'View monthly offer' : 'See Pro'}
           </button>
           <button
             type="button"

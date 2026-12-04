@@ -382,7 +382,7 @@ export interface PromoBroadcastPayload {
   scheduledAt?: string;
 }
 
-/** Sends the $1 first month promo email to a single recipient. */
+/** Sends the Christmas offer email to a single recipient. */
 export async function sendOneDollarPromoEmail({ toEmail, recipientName, customMessage, subject, scheduledAt }: PromoBroadcastPayload) {
   const fromAddress = process.env.SES_FROM_EMAIL || process.env.RESEND_FROM_EMAIL || 'Animation Reference <team@animationreference.org>';
   const htmlContent = renderOneDollarPromoHtml(recipientName, customMessage);
@@ -427,9 +427,9 @@ export interface AbandonedCheckoutEmailPayload {
 }
 
 /** Sends a helpful follow-up email to animators who started checkout but did not finish within 2 hours. */
-export async function sendAbandonedCheckoutEmail({ toEmail, displayName, checkoutUrl }: AbandonedCheckoutEmailPayload) {
+export async function sendAbandonedCheckoutEmail({ toEmail, displayName }: AbandonedCheckoutEmailPayload) {
   const name = displayName ? esc(displayName) : 'Animator';
-  const url = checkoutUrl || 'https://animationreference.org/profile?openUpgrade=true';
+  const url = 'https://animationreference.org/pricing';
   const fromAddress = process.env.SES_FROM_EMAIL || process.env.RESEND_FROM_EMAIL || 'Animation Reference <team@animationreference.org>';
 
   const htmlContent = `
@@ -455,7 +455,7 @@ export async function sendAbandonedCheckoutEmail({ toEmail, displayName, checkou
           <div class="badge">Animation Reference Pro</div>
           <h1>Need help completing your upgrade, ${name}?</h1>
           <p>We noticed you started upgrading to <strong>Animation Reference Pro</strong> earlier, but didn't get to finish.</p>
-          <p>Whether your connection dropped, payment didn't go through, or you just stepped away from your desk, your $1 introductory pass is still waiting for you.</p>
+          <p>Whether your connection dropped, payment didn't go through, or you just stepped away from your desk, you can review the current pricing and start a new checkout.</p>
 
           <div class="highlight-card">
             <div class="item">🎬 <strong>Side-by-Side Reference Comparison:</strong> Compare shots frame-for-frame in real time to refine weight, contact poses, and timing arcs.</div>
@@ -464,7 +464,7 @@ export async function sendAbandonedCheckoutEmail({ toEmail, displayName, checkou
           </div>
 
           <div class="btn-container">
-            <a href="${url}" class="btn">Complete Your Upgrade ($1 First Month) →</a>
+            <a href="${url}" class="btn">See Current Pro Pricing →</a>
           </div>
 
           <p style="font-size: 13px; color: #a1a1aa; text-align: center;">
@@ -484,7 +484,7 @@ export async function sendAbandonedCheckoutEmail({ toEmail, displayName, checkou
     from: fromAddress,
     to: toEmail,
     replyTo: 'team@animationreference.org',
-    subject: `Need help completing your upgrade, ${name}? ($1 Pro pass reserved)`,
+    subject: `Need help completing your upgrade, ${name}?`,
     html: htmlContent,
   });
 }

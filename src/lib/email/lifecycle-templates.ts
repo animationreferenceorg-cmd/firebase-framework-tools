@@ -13,6 +13,7 @@ export interface TemplateContext {
   postalAddress: string;
   /** Intro price in cents when the recipient is eligible, else null. */
   introCents: number | null;
+  introMonths?: number;
   regularCents: number;
 }
 
@@ -57,7 +58,7 @@ export function renderLifecycleEmail(template: LifecycleTemplate, ctx: TemplateC
   const name = esc(ctx.firstName || 'there');
   const regular = formatUsd(ctx.regularCents);
   const proLine = ctx.introCents !== null
-    ? `Pro removes the daily limit and adds unlimited boards, clean MP4 downloads and playblast compare. Your first month is ${formatUsd(ctx.introCents)}, then ${regular}/month — cancel anytime.`
+    ? `Pro removes the daily limit and adds unlimited boards, clean MP4 downloads and playblast compare. ${formatUsd(ctx.introCents)}/month for your first ${ctx.introMonths ?? 3} months, then ${regular}/month — cancel anytime.`
     : `Pro removes the daily limit and adds unlimited boards, clean MP4 downloads and playblast compare for ${regular}/month — cancel anytime.`;
 
   const make = (subject: string, heading: string, paragraphs: string[], cta: { label: string; url: string }): RenderedEmail => ({

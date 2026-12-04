@@ -31,7 +31,7 @@ const FAQS = [
   },
   {
     q: 'Is the Maya plugin free to use?',
-    a: 'Yes! The plugin is 100% free to download and includes 15 free daily library imports plus unlimited imports of your own uploaded references. Pro ($1 first month) unlocks unlimited imports from all AnimRef Moodboards and the entire 8,000+ library.',
+    a: 'Yes! The plugin is 100% free to download and includes 15 free daily library imports plus unlimited imports of your own uploaded references. Pro unlocks unlimited imports from all AnimRef Moodboards and the entire 8,000+ library.',
   },
   {
     q: 'Does it convert MP4 videos into fast VP2 image sequences automatically?',

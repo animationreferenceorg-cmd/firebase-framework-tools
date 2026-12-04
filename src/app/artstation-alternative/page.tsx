@@ -93,7 +93,7 @@ const COMPARISON_ROWS = [
   {
     feature: 'Pricing',
     artstation: '$11.95/month (ArtStation Plus, source: artstation.com/subscribe)',
-    animref: '$5.00/month or $45/year ($1 first month intro offer)',
+    animref: '$5.00/month or $45/year',
     winner: true,
   },
 ];
@@ -117,7 +117,7 @@ const FAQS = [
   },
   {
     q: 'What does the Free plan include vs Pro?',
-    a: 'Free accounts can browse and study the reference library with frame-by-frame controls, create public boards, and build a public portfolio. Pro ($5/month or $45/year, with a $1 intro first month) unlocks unlimited references, side-by-side playblast compare, private boards, MP4 reference downloads, and PureRef exports.',
+    a: 'Free accounts can browse and study the reference library with frame-by-frame controls, create public boards, and build a public portfolio. Pro ($5/month or $45/year) unlocks unlimited references, side-by-side playblast compare, private boards, MP4 reference downloads, and PureRef exports.',
   },
   {
     q: 'How are the clips in the library licensed?',
@@ -177,7 +177,7 @@ export default function ArtstationAlternativePage() {
             </Button>
             <Button asChild size="lg" variant="outline" className="w-full sm:w-auto border-white/20 bg-black/40 backdrop-blur-md text-white hover:bg-white/10 font-semibold px-6">
               <Link href="/pricing">
-                Get Pro for $1 (Intro Offer)
+                Compare Pro plans
               </Link>
             </Button>
           </div>
@@ -336,7 +336,7 @@ export default function ArtstationAlternativePage() {
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
             <Button asChild size="lg" className="w-full sm:w-auto bg-purple-600 hover:bg-purple-500 text-white font-bold px-8">
               <Link href="/pricing">
-                Start Pro for $1 (First Month)
+                See Pro pricing
               </Link>
             </Button>
             <Button asChild size="lg" variant="ghost" className="text-zinc-400 hover:text-white">

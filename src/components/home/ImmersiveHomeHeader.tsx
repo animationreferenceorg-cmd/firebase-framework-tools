@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, Download, LayoutGrid, Paintbrush, Play, Plug, Search, Sparkles, Upload, UserPlus, Users } from 'lucide-react';
 import type { Video } from '@/lib/types';
 import { useElementActivity } from '@/hooks/use-element-activity';
+import { useIntroOffer } from '@/hooks/use-intro-offer';
 import { LiveSearchDropdown } from './LiveSearchDropdown';
 import { VideoFullscreenViewer } from '@/components/VideoFullscreenViewer';
 import { ArtworkDetailModal } from '@/components/reference/ArtworkDetailModal';
@@ -24,7 +25,6 @@ type ImmersiveHomeHeaderProps = {
 };
 
 const announcements = [
-  { label: 'BLACK FRIDAY: 3 Months of Pro for $1 Total (then $5/mo)', href: '/pricing', icon: Sparkles },
   { label: 'Maya & Blender Studio Plugins are live', href: '/tools', icon: Plug },
   { label: 'Free portfolio submissions are open', href: '/profile?tab=portfolio', icon: UserPlus },
   { label: 'Visual Moodboards sync to 3D', href: '/moodboard', icon: LayoutGrid },
@@ -45,18 +45,6 @@ type HeroSpotlightSlide = {
 };
 
 const HERO_ANNOUNCEMENT_SLIDES: HeroSpotlightSlide[] = [
-  {
-    id: 'pro',
-    tag: 'BLACK FRIDAY · $1 FOR 3 MONTHS (93% OFF)',
-    tagTone: 'border-amber-400/60 bg-amber-500/25 text-amber-200',
-    title: '3 Months of Pro for $1 Total',
-    desc: 'Global Black Friday Deal — $1 for your first 3 months, then $5/mo. Unlimited Maya/Blender sync, 24 FPS MP4s & Contact Sheets.',
-    image: '/images/plugins/blender-studio-preview.jpg',
-    ctaLabel: 'Claim $1 Black Friday Deal',
-    href: '/pricing',
-    secondaryLabel: 'See All Perks',
-    secondaryHref: '/pricing',
-  },
   {
     id: 'maya',
     tag: 'NEW · FREE MAYA PLUGIN',
@@ -162,15 +150,29 @@ export function ImmersiveHomeHeader({
   const [selectedVideo, setSelectedVideo] = React.useState<Video | null>(null);
   const [selectedArtwork, setSelectedArtwork] = React.useState<any | null>(null);
   const featured = videos[activeVideoIndex] || videos[0];
+  const { intro, shortPrice, summary } = useIntroOffer();
+  const slides: HeroSpotlightSlide[] = intro ? [{
+    id: 'pro',
+    tag: intro.label,
+    tagTone: 'border-amber-400/60 bg-amber-500/25 text-amber-200',
+    title: `Pro: ${shortPrice}`,
+    desc: `${summary} For eligible new monthly subscribers.`,
+    image: '/images/plugins/blender-studio-preview.jpg',
+    ctaLabel: 'View monthly offer',
+    href: '/pricing',
+  }, ...HERO_ANNOUNCEMENT_SLIDES] : HERO_ANNOUNCEMENT_SLIDES;
+  const currentAnnouncements = intro
+    ? [{ label: `${intro.label}: ${summary}`, href: '/pricing', icon: Sparkles }, ...announcements]
+    : announcements;
 
   // Auto-rotate announcement slides gently when active
   React.useEffect(() => {
     if (!isActive || reduceMotion) return;
     const t = window.setInterval(() => {
-      setActiveSlideIdx((i) => (i + 1) % HERO_ANNOUNCEMENT_SLIDES.length);
+      setActiveSlideIdx((i) => (i + 1) % slides.length);
     }, 7000);
     return () => window.clearInterval(t);
-  }, [isActive, reduceMotion]);
+  }, [isActive, reduceMotion, slides.length]);
 
   // Live community shots for the Community slide
   const communityAvatars = React.useMemo(() => {
@@ -179,7 +181,7 @@ export function ImmersiveHomeHeader({
       .slice(0, 3);
   }, [allVideos]);
 
-  const activeSlide = HERO_ANNOUNCEMENT_SLIDES[activeSlideIdx] || HERO_ANNOUNCEMENT_SLIDES[0];
+  const activeSlide = slides[activeSlideIdx] || slides[0];
 
   React.useEffect(() => {
     if (!isActive || reduceMotion || videos.length < 2) return;
@@ -390,7 +392,7 @@ export function ImmersiveHomeHeader({
                   <span>Studio Announcements</span>
                 </div>
                 <div className="flex items-center gap-1.5">
-                  {HERO_ANNOUNCEMENT_SLIDES.map((s, idx) => (
+                  {slides.map((s, idx) => (
                     <button
                       key={s.id}
                       type="button"
@@ -526,7 +528,7 @@ export function ImmersiveHomeHeader({
             What&apos;s new
           </span>
           <span className="h-4 w-px shrink-0 bg-white/15" />
-          {announcements.map(({ label, href, icon: Icon }) => (
+          {currentAnnouncements.map(({ label, href, icon: Icon }) => (
             <Link
               key={label}
               href={href}

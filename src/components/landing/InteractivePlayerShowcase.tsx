@@ -645,7 +645,7 @@ export function InteractivePlayerShowcase() {
         <div className="flex items-center gap-3 shrink-0">
           <Button asChild className="bg-purple-600 hover:bg-purple-500 text-white font-semibold shadow-lg shadow-purple-900/30">
             <Link href="/pricing">
-              Get Pro for $1 (First Month)
+              See Pro pricing
               <ArrowRight className="w-4 h-4 ml-1.5" />
             </Link>
           </Button>

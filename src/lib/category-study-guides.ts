@@ -51,34 +51,43 @@ const GUIDES_BY_KEY: Record<string, CategoryStudyGuide> = {
     ],
   },
   run: {
-    eyebrow: '24 FPS High-Speed Locomotion',
-    headline: 'Run Cycle & Sprint Timing Study Guide',
-    summary:
-      'Unlike a walk, a run cycle includes an airborne flight phase where both feet leave the ground. Sprints compress to 10–14 frames per cycle at 24 FPS with aggressive forward torso lean and strong push-off extension.',
+    eyebrow: 'Frame-by-Frame Locomotion',
+    headline: 'What to Look For in a Run',
+    summary: 'Start with a side-view clip. Compare how long the foot stays down, where it lands relative to the hips, and how the spacing changes as the runner speeds up.',
     beats: [
-      { phase: 'Contact / Impact', frames: 'f1 & f8', note: 'Foot lands near center of gravity; knee absorbs shock immediately.' },
-      { phase: 'Down / Squash', frames: 'f3 & f10', note: 'Deepest compression; hips drop; opposite knee drives forward.' },
-      { phase: 'Push-Off', frames: 'f5 & f12', note: 'Explosive leg extension; clear diagonal line of action from toe to head.' },
-      { phase: 'Airborne Flight', frames: 'f6–f7', note: 'Both feet off the ground; pelvis reaches peak height before gravity pulls down.' },
+      { phase: 'Foot contact', frames: 'First ground contact', note: 'Mark the first frame with the foot down and note where it is relative to the pelvis.' },
+      { phase: 'Compression', frames: 'During support', note: 'Watch the hips and knee take the load. Compare this pose to the initial contact.' },
+      { phase: 'Push-off', frames: 'Last ground contact', note: 'Find the last frame with the foot down. Follow the ankle and toe as the foot rolls off.' },
+      { phase: 'Flight', frames: 'Between contacts', note: 'Find when both feet are in the air. Compare the silhouette and duration in a jog and a sprint.' },
     ],
     proTips: [
-      'Watch the chest lean angle — faster sprints push the center of gravity further ahead of the feet.',
-      'Check elbow drive: bent 90-degree arms pump sharply backward to counterbalance hip torque.',
-      'Use AnimRef Studio in Maya or Blender to nudge your reference plane ±1 frame until your contact frames align.',
+      'Compare two clips from a similar camera angle so changes in lean and stride are easier to see.',
+      'Measure between contacts of the same foot for a full cycle; check whether the reference is playing in slow motion.',
+      'For a traveling run, compare the planted foot against the floor in your playblast to check for sliding.',
     ],
     faqs: [
-      {
-        question: 'How many frames is a run cycle at 24 FPS?',
-        answer: 'An average jog is 14–16 frames per cycle (7–8 frames per stride) at 24 FPS, while an all-out sprint compresses to 10–12 frames.',
-      },
-      {
-        question: 'What is the main difference between a walk and a run cycle?',
-        answer: 'A walk always keeps at least one foot in contact with the ground, whereas a run has a full airborne phase where both feet leave the ground simultaneously.',
-      },
-      {
-        question: 'Can I import run cycle references directly into Maya or Blender?',
-        answer: 'Yes. Install the free AnimRef Studio plugin for Maya or Blender, sign in, and drop any reference video onto a 60fps viewport image plane at (0,0,0).',
-      },
+      { question: 'How many frames should a run cycle take?', answer: 'There is no universal count. Measure a reference stride at its original speed and adapt the timing to the character, pace and shot frame rate.' },
+      { question: 'How can I tell a fast walk from a run?', answer: 'Look at the feet: a typical walk has brief double support, while a typical run has moments when neither foot is on the floor.' },
+    ],
+  },
+  jump: {
+    eyebrow: 'Frame-by-Frame Takeoff & Landing',
+    headline: 'How to Study a Jump and Landing',
+    summary: 'Choose a clip with the feet and ground visible. Mark the last frame before takeoff and the first frame back on the ground, then study what happens to the hips on either side of those moments.',
+    beats: [
+      { phase: 'Anticipation', frames: 'Before takeoff', note: 'Track how the hips lower and the arms prepare. Compare a quick hop with a deeper jump.' },
+      { phase: 'Takeoff', frames: 'Last ground contact', note: 'Mark the last planted frame and watch the supporting leg extend as the body leaves the ground.' },
+      { phase: 'Flight & apex', frames: 'Between contacts', note: 'Track the hips through the highest point. Keep an eye on how the knees, feet and arms change shape around that path.' },
+      { phase: 'Landing & recovery', frames: 'First contact to settle', note: 'Watch the ankles, knees and hips absorb the landing. Note if the next step continues the motion or the body settles in place.' },
+    ],
+    proTips: [
+      'Compare landings from a similar camera angle before borrowing timing for your shot.',
+      'Count the frames between first contact and deepest compression to study how the weight reads.',
+      'In your playblast, check that a planted foot stays put until the character actually shifts weight or takes another step.',
+    ],
+    faqs: [
+      { question: 'What are the key poses in a jump animation?', answer: 'Start with the anticipation pose, the last ground contact at takeoff, the apex, the first landing contact, and the deepest compression. Add a recovery pose if the character needs to settle or step out.' },
+      { question: 'How do I make an animated landing feel heavier?', answer: 'Look for a clear contrast between first contact and deepest compression. Let the body visibly absorb the load, then adjust how quickly it recovers to fit the character and the next action.' },
     ],
   },
   combat: {
@@ -174,6 +183,7 @@ const GUIDES_BY_KEY: Record<string, CategoryStudyGuide> = {
 
 export function getCategoryStudyGuide(slug: string, title: string, clipCount: number): CategoryStudyGuide {
   const s = `${slug} ${title}`.toLowerCase();
+  if (['jump', 'jumping', 'jump-and-landing', 'landings'].includes(slug.toLowerCase())) return GUIDES_BY_KEY.jump;
   if (s.includes('walk') || s.includes('stride')) return GUIDES_BY_KEY.walk;
   if (s.includes('run') || s.includes('sprint') || s.includes('jog')) return GUIDES_BY_KEY.run;
   if (s.includes('combat') || s.includes('fight') || s.includes('sword') || s.includes('martial') || s.includes('stunt') || s.includes('punch')) {

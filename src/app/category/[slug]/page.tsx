@@ -18,6 +18,23 @@ import { getCategoryStudyGuide } from '@/lib/category-study-guides';
 
 export const dynamic = 'force-dynamic';
 
+const MOTION_COLLECTIONS = {
+    running: {
+        title: 'Running Animation Reference Clips: Jogging, Runs & Sprints',
+        description: 'Browse running animation reference clips. Compare jogs, runs and sprints frame by frame to study foot contact, stride spacing and push-off.',
+        studyLink: { href: '/resources/run-cycle-animation-reference', label: 'Read the frame-by-frame run cycle guide' },
+    },
+    jumping: {
+        title: 'Jump Animation Reference Clips: Takeoff & Landing',
+        description: 'Browse jump animation reference clips and study takeoff, airtime and landing frame by frame. Compare anticipation poses and how the body absorbs impact.',
+        studyLink: { href: '/resources/body-mechanics-animation-reference', label: 'Study weight and balance in the body mechanics guide' },
+    },
+};
+
+function getMotionCollection(slug: string) {
+    return slug === 'running' || slug === 'jumping' ? MOTION_COLLECTIONS[slug] : undefined;
+}
+
 type Props = {
     params: Promise<{ slug: string }>;
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -262,8 +279,9 @@ export async function generateMetadata(
 
     const canonicalSlug = category.slug || normalizeSlug(category.title) || slug;
     const rawTitle = category.title.endsWith('Animation') ? category.title : `${category.title} Animation`;
-    const title = `${rawTitle} References`;
-    const description = `Study ${category.title} animation references with frame-by-frame controls. Curated motion clips, timing breakdowns, and visual boards for animators.`;
+    const motion = getMotionCollection(canonicalSlug);
+    const title = motion?.title ?? `${rawTitle} References`;
+    const description = motion?.description ?? `Study ${category.title} animation references with frame-by-frame controls. Curated motion clips, timing breakdowns, and visual boards for animators.`;
 
     const ogImage = category.imageUrl && !category.imageUrl.startsWith('data:') && !category.imageUrl.includes('reflix.dev')
         ? category.imageUrl
@@ -299,6 +317,7 @@ export default async function Page({ params }: Props) {
         redirect(`/category/${canonicalSlug}`);
     }
 
+    const motion = getMotionCollection(canonicalSlug || slug);
     const videos = getCategoryVideos(category);
 
     const canonicalUrl = `https://animationreference.org/category/${slug}`;
@@ -315,7 +334,7 @@ export default async function Page({ params }: Props) {
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: `${category.title} Animation References`,
-        description: category.seoDescription || category.description || undefined,
+        description: motion?.description || category.seoDescription || category.description || undefined,
         url: canonicalUrl,
         mainEntity: {
             '@type': 'ItemList',
@@ -389,7 +408,7 @@ export default async function Page({ params }: Props) {
                         </h1>
 
                         <p className="text-lg md:text-xl text-zinc-100 mb-12 max-w-2xl mx-auto leading-relaxed drop-shadow-lg font-medium opacity-90">
-                            <span className="font-semibold">{category.title} animation reference</span> is a curated collection of motion clips, timing charts, and body mechanics for 2D, 3D, and game artists. Study contact poses and balance frame by frame.
+                            {motion?.description ?? <><span className="font-semibold">{category.title} animation reference</span> is a curated collection of motion clips, timing charts, and body mechanics for 2D, 3D, and game artists. Study contact poses and balance frame by frame.</>}
                         </p>
 
                         <div className="flex flex-col sm:flex-row items-center justify-center gap-6">
@@ -427,6 +446,12 @@ export default async function Page({ params }: Props) {
                                     {videos.length} {videos.length === 1 ? 'clip' : 'clips'} indexed in catalog
                                 </span>
                             </div>
+                            {motion && (
+                                <Link href={motion.studyLink.href} className="mb-5 inline-flex items-center gap-2 text-sm font-medium text-violet-200 underline underline-offset-4 hover:text-white">
+                                    {motion.studyLink.label}
+                                    <ArrowRight aria-hidden="true" className="h-4 w-4" />
+                                </Link>
+                            )}
                             <VideoGrid title="" videos={videos} columns={4} />
                         </>
                     ) : (

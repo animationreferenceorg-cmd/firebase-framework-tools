@@ -81,7 +81,6 @@ export function LayoutClient({ children }: { children: React.ReactNode }) {
                     {children}
                     <UploadProgressManager />
                     <LocalUploadRecovery />
-                    {isPaintPage && <SeasonalIntroPopup />}
                 </UploadProvider>
             </WatchTrackerProvider>
         );

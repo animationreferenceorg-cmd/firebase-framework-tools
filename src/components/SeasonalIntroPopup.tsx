@@ -31,18 +31,13 @@ export function SeasonalIntroPopup() {
   const [showCheckoutModal, setShowCheckoutModal] = useState(false);
   const dismissKey = intro ? `animref:seasonal-popup:${intro.label}:${intro.amountCents}:${intro.months}` : null;
 
-  const isExcludedRoute =
-    pathname.startsWith('/login') ||
-    pathname.startsWith('/signup') ||
-    pathname.startsWith('/checkout') ||
-    pathname.startsWith('/admin') ||
-    pathname.startsWith('/sjsu') ||
-    pathname.startsWith('/embed');
+  // Only show the Black Friday popup on the main /home page (never interrupt landing pages, tools, pricing, or workspaces)
+  const isHomePage = pathname === '/home';
 
   const isAlreadyPaid = Boolean(user && userProfile && getEntitlements(userProfile).access !== 'free');
 
   useEffect(() => {
-    if (loading || !dismissKey || isExcludedRoute || isAlreadyPaid) return;
+    if (loading || !dismissKey || !isHomePage || isAlreadyPaid) return;
 
     try {
       const dismissedAt = localStorage.getItem(dismissKey);
@@ -61,7 +56,7 @@ export function SeasonalIntroPopup() {
     }, POPUP_DELAY_MS);
 
     return () => window.clearTimeout(timer);
-  }, [loading, dismissKey, isExcludedRoute, isAlreadyPaid, pathname]);
+  }, [loading, dismissKey, isHomePage, isAlreadyPaid]);
 
   // Esc key closes popup
   useEffect(() => {
@@ -94,7 +89,7 @@ export function SeasonalIntroPopup() {
 
   return (
     <>
-      {open && intro && !isExcludedRoute && !isAlreadyPaid && (
+      {open && intro && isHomePage && !isAlreadyPaid && (
         <div
           role="dialog"
           aria-modal="true"

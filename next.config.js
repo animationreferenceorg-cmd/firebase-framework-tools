@@ -4,6 +4,10 @@ const nextConfig = {
   distDir: process.env.NEXT_BUILD_DIR || '.next',
   output: 'standalone',
   outputFileTracingIncludes: {
+    '/api/plugins/download/*': [
+      './public/downloads/animref_maya_plugin.zip',
+      './public/downloads/animref_blender_addon.zip',
+    ],
     '/api/plugins/updates': [
       './integrations/animo-maya/Animo_Data/Animo_AnimRef/*.py',
       './integrations/animref-blender/animref_blender_addon/*.py',
@@ -68,6 +72,22 @@ const nextConfig = {
         ],
       },
     ];
+  },
+  async rewrites() {
+    return {
+      beforeFiles: [
+        {
+          source: '/downloads/animref_maya_plugin.zip',
+          destination: '/api/plugins/download/maya',
+        },
+        {
+          source: '/downloads/animref_blender_addon.zip',
+          destination: '/api/plugins/download/blender',
+        },
+      ],
+      afterFiles: [],
+      fallback: [],
+    };
   },
   async redirects() {
     return [

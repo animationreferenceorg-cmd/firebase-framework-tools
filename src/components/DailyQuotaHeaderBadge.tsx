@@ -53,7 +53,7 @@ export function DailyQuotaHeaderBadge() {
       <span className="font-mono text-[11px] font-black text-white">
         {quota.todayRemaining}/{quota.limit}
       </span>
-      <span className="hidden sm:inline text-zinc-400 font-medium text-[11px]">
+      <span className="hidden 2xl:inline text-zinc-400 font-medium text-[11px] whitespace-nowrap">
         {isGuest
           ? (isExhausted ? 'guest · Sign up' : 'guest free')
           : (isExhausted ? 'today · See Pro' : 'left today')}

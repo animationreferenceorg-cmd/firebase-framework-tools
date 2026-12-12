@@ -15,12 +15,11 @@ export function useIntroOffer() {
   const regularCents = getProOffers().pro_monthly.amountCents;
   const regular = formatUsd(regularCents);
   const months = intro?.months ?? 1;
-  const periodLabel = months > 1 ? `/month for the first ${months} months` : 'for the first month';
+  const periodLabel = months > 1 ? `/month for ${months} months` : 'for the first month';
   const shortPrice = intro ? `${formatUsd(intro.amountCents)}${months > 1 ? periodLabel : ` ${periodLabel}`}` : `${regular}/month`;
-  const totalCents = intro ? intro.amountCents * months : null;
   const savingsPct = intro ? Math.round((1 - intro.amountCents / regularCents) * 100) : 0;
   const renewal = `then ${regular}/month`;
-  const summary = intro ? `${shortPrice}${months > 1 ? ` (${formatUsd(totalCents!)} total)` : ''}, ${renewal}.` : `${regular}/month.`;
+  const summary = intro ? `${shortPrice}, ${renewal}.` : `${regular}/month.`;
 
   return {
     intro,

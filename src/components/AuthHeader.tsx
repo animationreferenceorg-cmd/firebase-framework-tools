@@ -69,24 +69,25 @@ export default function AuthHeader() {
   }
 
   return (
-    <div className="flex items-center gap-2 md:gap-4">
+    <div className="flex items-center gap-1.5 xl:gap-2.5 shrink-0">
       {user ? (
         <>
           <PricingDialog>
             {hasPlan ? (
               <button 
                 type="button"
-                className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-purple-500/20 via-pink-500/15 to-purple-500/20 text-purple-300 border border-purple-500/35 hover:border-purple-400 transition-all cursor-pointer shadow-sm"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-bold bg-gradient-to-r from-purple-500/20 via-pink-500/15 to-purple-500/20 text-purple-300 border border-purple-500/35 hover:border-purple-400 transition-all cursor-pointer shadow-sm whitespace-nowrap shrink-0"
                 title={`${tierInfo.title} · ${tierInfo.price}`}
               >
-                <Sparkles className="h-3.5 w-3.5 text-purple-400" />
+                <Sparkles className="h-3.5 w-3.5 text-purple-400 shrink-0" />
                 <span>{access === 'pro' ? 'Pro' : tierInfo.badge}</span>
               </button>
             ) : (
-              <div className="animated-gradient-border p-[2px] rounded-full cursor-pointer">
-                <Button variant="outline" className="relative z-10 bg-background hover:bg-background/80 rounded-full h-9 px-3.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-                  <Sparkles className="h-3.5 w-3.5 text-amber-400" />
-                  <span>Upgrade to Pro</span>
+              <div className="animated-gradient-border p-[2px] rounded-full cursor-pointer shrink-0">
+                <Button variant="outline" className="relative z-10 bg-background hover:bg-background/80 rounded-full h-8 xl:h-9 px-2.5 xl:px-3.5 text-xs font-bold flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+                  <Sparkles className="h-3.5 w-3.5 text-amber-400 shrink-0" />
+                  <span className="hidden xl:inline">Upgrade to Pro</span>
+                  <span className="xl:hidden">Pro</span>
                 </Button>
               </div>
             )}

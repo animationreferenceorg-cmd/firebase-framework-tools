@@ -150,15 +150,15 @@ export function ImmersiveHomeHeader({
   const [selectedVideo, setSelectedVideo] = React.useState<Video | null>(null);
   const [selectedArtwork, setSelectedArtwork] = React.useState<any | null>(null);
   const featured = videos[activeVideoIndex] || videos[0];
-  const { intro, shortPrice, summary } = useIntroOffer();
+  const { intro, shortPrice, summary, savingsPct } = useIntroOffer();
   const slides: HeroSpotlightSlide[] = intro ? [{
     id: 'pro',
-    tag: intro.label,
+    tag: `${intro.label.toUpperCase()} · SAVE ${savingsPct}%`,
     tagTone: 'border-amber-400/60 bg-amber-500/25 text-amber-200',
     title: `Pro: ${shortPrice}`,
-    desc: `${summary} For eligible new monthly subscribers.`,
-    image: '/images/plugins/blender-studio-preview.jpg',
-    ctaLabel: 'View monthly offer',
+    desc: `${summary} Unlimited references, 24 FPS MP4 downloads & Maya/Blender sync.`,
+    image: '/images/plugins/maya-studio-preview.jpg',
+    ctaLabel: 'Claim $1/mo Deal',
     href: '/pricing',
   }, ...HERO_ANNOUNCEMENT_SLIDES] : HERO_ANNOUNCEMENT_SLIDES;
   const currentAnnouncements = intro
@@ -415,7 +415,7 @@ export function ImmersiveHomeHeader({
                   transition={{ duration: 0.28 }}
                   className="relative z-10 space-y-4"
                 >
-                  <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-black aspect-[16/10] shadow-xl">
+                  <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-gradient-to-br from-[#1b1230] via-[#100b1d] to-black aspect-[16/10] shadow-xl">
                     <img
                       src={
                         activeSlide.id === 'community' && communityAvatars[0]
@@ -423,6 +423,15 @@ export function ImmersiveHomeHeader({
                           : activeSlide.image
                       }
                       alt={activeSlide.title}
+                      onError={(e) => {
+                        const img = e.currentTarget;
+                        if (!img.dataset.fallbackApplied) {
+                          img.dataset.fallbackApplied = '1';
+                          img.src = '/images/plugins/maya-studio-preview.jpg';
+                        } else {
+                          img.style.display = 'none';
+                        }
+                      }}
                       className="h-full w-full object-cover"
                     />
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0816] via-transparent to-transparent" />
@@ -484,6 +493,9 @@ export function ImmersiveHomeHeader({
                           key={shot.id}
                           src={shot.thumbnailUrl || shot.posterUrl}
                           alt={shot.uploader || shot.title || 'Animator'}
+                          onError={(e) => {
+                            e.currentTarget.style.display = 'none';
+                          }}
                           className="h-7 w-7 rounded-full border-2 border-[#120e22] object-cover"
                         />
                       ))}

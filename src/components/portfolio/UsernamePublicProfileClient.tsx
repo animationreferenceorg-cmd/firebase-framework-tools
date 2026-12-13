@@ -1,17 +1,16 @@
 "use client";
 
-import React, { useEffect, useState } from 'react';
-import { useParams } from 'next/navigation';
+import React, { useState } from 'react';
 import { auth } from '@/lib/firebase';
-import { getUserProfileByUsernameOrId } from '@/lib/firestore';
-import { getUserPortfolioItems, deletePortfolioItem, toggleLikePortfolioItem, incrementPortfolioItemShares } from '@/lib/portfolio-service';
+import { deletePortfolioItem, toggleLikePortfolioItem, incrementPortfolioItemShares } from '@/lib/portfolio-service';
+import { getRecruiterPortfolioItems, getSharedPortfolioItem, portfolioSharePath } from '@/lib/portfolio-showcase';
+import { PortfolioRecruiterReel } from './PortfolioRecruiterReel';
 import type { UserProfile, PortfolioItem, WipStage } from '@/lib/types';
 import { cn } from '@/lib/utils';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { Skeleton } from '@/components/ui/skeleton';
 import { PortfolioItemCard } from '@/components/portfolio/PortfolioItemCard';
 import { PortfolioHeroBanner } from '@/components/portfolio/PortfolioHeroBanner';
 import { PortfolioItemDetailModal } from '@/components/portfolio/PortfolioItemDetailModal';
@@ -61,105 +60,47 @@ const AVATAR_GLOW_CLASSES: Record<string, string> = {
 };
 
 export function UsernamePublicProfileClient({
-  rawUsername: initialRawUsername,
-  initialProfile,
-  initialItems = []
+  rawUsername,
+  initialProfile: profile,
+  initialItems = [],
+  reelOnly = false,
+  sharedItemId,
 }: {
-  rawUsername?: string;
+  rawUsername: string;
   initialProfile?: UserProfile | null;
   initialItems?: PortfolioItem[];
+  reelOnly?: boolean;
+  sharedItemId?: string;
 }) {
-  const params = useParams();
-  const rawUsername = initialRawUsername || (params?.username as string);
   const { toast } = useToast();
   const { userProfile } = useUser();
   const isAdmin = userProfile?.role === 'admin';
   const effectiveUserId = auth.currentUser?.uid || userProfile?.uid;
 
-  const [profile, setProfile] = useState<UserProfile | null>(initialProfile || null);
   const [items, setItems] = useState<PortfolioItem[]>(initialItems);
-  const [loading, setLoading] = useState(!initialProfile && initialItems.length === 0);
+  const publicSlug = profile?.username || profile?.uid || rawUsername;
+  const reelItems = getRecruiterPortfolioItems(items);
+  const finishedMedia = reelItems.find(item => item.mediaType === 'video_file' || item.mediaType === 'video_url');
+  const visibleItems = reelOnly ? reelItems : items;
 
-  // Tabs & Filters
+  // The item URL only resolves inside the already public server response.
+  const initialSharedItem = getSharedPortfolioItem(reelOnly ? getRecruiterPortfolioItems(initialItems) : initialItems, sharedItemId);
+  const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(initialSharedItem);
+  const [isDetailOpen, setIsDetailOpen] = useState(Boolean(initialSharedItem));
   const [activeTab, setActiveTab] = useState<'all' | 'portfolio' | 'wip'>('all');
   const [selectedWipStage, setSelectedWipStage] = useState<WipStage | 'all'>('all');
 
-  // Detail Modal
-  const [selectedItem, setSelectedItem] = useState<PortfolioItem | null>(null);
-  const [isDetailOpen, setIsDetailOpen] = useState(false);
-
-  useEffect(() => {
-    if (!rawUsername) return;
-
-    let isMounted = true;
-
-    async function loadData() {
-      if (isMounted) setLoading(true);
-      try {
-        let profData = await getUserProfileByUsernameOrId(rawUsername);
-
-        // Fallback for current user profile if Firestore doc isn't written yet
-        if (!profData && auth.currentUser) {
-          try {
-            const localStr = localStorage.getItem(`user_profile_${auth.currentUser.uid}`);
-            if (localStr) {
-              const parsed = JSON.parse(localStr);
-              profData = { uid: auth.currentUser.uid, email: auth.currentUser.email, photoURL: auth.currentUser.photoURL, role: 'user', displayName: auth.currentUser.displayName, ...parsed };
-            } else {
-              profData = { uid: auth.currentUser.uid, email: auth.currentUser.email, photoURL: auth.currentUser.photoURL, role: 'user', displayName: auth.currentUser.displayName || 'Animator', username: rawUsername };
-            }
-          } catch (e) {}
-        }
-
-        if (!isMounted) return;
-        setProfile(profData);
-
-        const targetUid = profData?.uid || (auth.currentUser ? auth.currentUser.uid : rawUsername);
-
-        // Fetch items by targetUid and rawUsername
-        const [itemsByUid, itemsByUsername] = await Promise.all([
-          getUserPortfolioItems(targetUid),
-          getUserPortfolioItems(rawUsername)
-        ]);
-
-        const combined = [...itemsByUid, ...itemsByUsername];
-        const map = new Map<string, PortfolioItem>();
-        combined.forEach((item) => item?.id && map.set(item.id, item));
-
-        if (isMounted) {
-          setItems(Array.from(map.values()));
-        }
-      } catch (error) {
-        console.error("Error loading animator profile data:", error);
-      } finally {
-        if (isMounted) setLoading(false);
-      }
+  const handleShare = async () => {
+    const url = new URL(portfolioSharePath(publicSlug, { reelOnly }), window.location.origin);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      toast({ title: reelOnly ? 'Reel link copied' : 'Portfolio link copied' });
+    } catch {
+      toast({ title: 'Could not copy link', description: 'You can copy it from your address bar.', variant: 'destructive' });
     }
-
-    loadData();
-
-    // Listen for auth state initialization in new tab
-    const unsubscribe = auth.onAuthStateChanged(() => {
-      if (isMounted) loadData();
-    });
-
-    return () => {
-      isMounted = false;
-      unsubscribe();
-    };
-  }, [rawUsername]);
-
-  const handleShare = () => {
-    const slug = profile?.username || profile?.uid || rawUsername;
-    const url = `${window.location.origin}/${slug}`;
-    navigator.clipboard.writeText(url);
-    toast({
-      title: "Portfolio Link Copied!",
-      description: "Direct profile link copied to clipboard.",
-    });
   };
 
-  const filteredItems = items.filter((item) => {
+  const filteredItems = visibleItems.filter((item) => {
     if (activeTab === 'portfolio' && item.type !== 'portfolio') return false;
     if (activeTab === 'wip' && item.type !== 'wip') return false;
     if (activeTab === 'wip' && selectedWipStage !== 'all' && item.wipStage !== selectedWipStage) return false;
@@ -194,9 +135,9 @@ export function UsernamePublicProfileClient({
   // shows a share button, and without a handler it was inert on this page.
   const handleShareItem = async (targetItem: PortfolioItem, e?: React.MouseEvent) => {
     if (e) e.stopPropagation();
-    const url = `${window.location.origin}${window.location.pathname}?item=${targetItem.id}`;
+    const url = new URL(portfolioSharePath(publicSlug, { reelOnly, itemId: targetItem.id }), window.location.origin);
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(url.href);
       toast({ title: 'Link copied', description: 'Portfolio link copied to clipboard.' });
       const sharesCount = await incrementPortfolioItemShares(targetItem.id);
       setItems((prev) => prev.map((i) => (i.id === targetItem.id ? { ...i, sharesCount } : i)));
@@ -231,21 +172,6 @@ export function UsernamePublicProfileClient({
       console.error("Error toggling like:", error);
     }
   };
-
-  if (loading) {
-    return (
-      <main className="min-h-screen bg-zinc-950 text-white pt-24 pb-20 px-4 md:px-8">
-        <div className="max-w-[1700px] mx-auto space-y-6">
-          <Skeleton className="h-96 w-full rounded-3xl bg-zinc-900" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="aspect-video w-full rounded-2xl bg-zinc-900" />
-            ))}
-          </div>
-        </div>
-      </main>
-    );
-  }
 
   const displayName = profile?.username || profile?.displayName || items[0]?.authorName || rawUsername;
   const avatarUrl = profile?.photoURL || items[0]?.authorAvatar;
@@ -395,8 +321,13 @@ export function UsernamePublicProfileClient({
                 </a>
               ) : null}
 
+              <Button asChild variant="secondary" className="font-bold text-xs gap-2">
+                <a href={portfolioSharePath(publicSlug, { reelOnly: !reelOnly })}>
+                  <Film className="h-4 w-4" /> {reelOnly ? 'View Full Portfolio' : 'Recruiter View'}
+                </a>
+              </Button>
               <Button onClick={handleShare} variant="outline" className="border-white/15 text-zinc-200 hover:bg-white/10 font-bold text-xs gap-2">
-                <Share2 className="h-4 w-4" /> Share Portfolio Link
+                <Share2 className="h-4 w-4" /> {reelOnly ? 'Copy Reel Link' : 'Share Portfolio Link'}
               </Button>
             </div>
           </div>
@@ -404,16 +335,27 @@ export function UsernamePublicProfileClient({
 
         {/* Portfolio / WIP Showcase Navigation */}
         <div className="mt-8 space-y-6">
-          <PublicBoardsRail userId={profile?.uid || rawUsername} />
-          <PortfolioHeroBanner
-            items={items}
-            isOwner={false}
-            onCardClick={(item) => {
-              setSelectedItem(item);
-              setIsDetailOpen(true);
-            }}
-          />
+          {reelOnly ? (
+            <PortfolioRecruiterReel
+              key={finishedMedia?.id || 'empty-reel'}
+              item={finishedMedia}
+              portfolioHref={portfolioSharePath(publicSlug)}
+              onViewDetails={(item) => { setSelectedItem(item); setIsDetailOpen(true); }}
+            />
+          ) : (
+            <>
+              <PublicBoardsRail userId={profile?.uid || rawUsername} />
+              <PortfolioHeroBanner
+                items={items}
+                isOwner={false}
+                onCardClick={(item) => { setSelectedItem(item); setIsDetailOpen(true); }}
+              />
+            </>
+          )}
 
+          {reelOnly ? (
+            <h2 className="text-xl font-bold text-white">Selected work</h2>
+          ) : (
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
             <Tabs value={activeTab} onValueChange={(v: any) => setActiveTab(v)} className="w-auto">
               <TabsList className="bg-zinc-900 border border-white/10">
@@ -453,6 +395,7 @@ export function UsernamePublicProfileClient({
               </div>
             )}
           </div>
+          )}
 
           {/* Grid Display */}
           {filteredItems.length === 0 ? (

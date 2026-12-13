@@ -34,6 +34,7 @@ import { PortfolioItemDetailModal } from '@/components/portfolio/PortfolioItemDe
 import { getFollowedArtists } from '@/lib/following-service';
 import { EditProfileModal } from '@/components/portfolio/EditProfileModal';
 import { ReelStudioModal } from '@/components/portfolio/ReelStudioModal';
+import { portfolioSharePath } from '@/lib/portfolio-showcase';
 import { UsernameSetupModal } from '@/components/portfolio/UsernameSetupModal';
 import { portfolioItemToVideo } from '@/lib/portfolio-service';
 
@@ -348,6 +349,17 @@ export default function ProfilePage() {
     toast({ title: 'Profile Link Copied!', description: `Direct portfolio link (${url}) copied to clipboard.` });
   };
 
+  const handleCopyReelLink = async () => {
+    if (!authUser?.uid) return;
+    const url = new URL(portfolioSharePath(userProfile?.username || authUser.uid, { reelOnly: true }), window.location.origin);
+    try {
+      await navigator.clipboard.writeText(url.href);
+      toast({ title: 'Recruiter link copied', description: 'It opens a view of your public finished work.' });
+    } catch {
+      toast({ title: 'Could not copy link', description: 'Open your public profile and choose Recruiter View to get the link.', variant: 'destructive' });
+    }
+  };
+
   const handlePreviewPublicProfile = () => {
     if (!authUser?.uid) return;
     const slug = userProfile?.username || authUser.uid;
@@ -634,6 +646,9 @@ export default function ProfilePage() {
                 </Button>
                 <Button variant="outline" onClick={handleSharePublicProfile} className="border-white/15 text-zinc-200 hover:bg-white/10 cursor-pointer font-bold">
                   <Share2 className="mr-1.5 h-4 w-4" /> Share Link
+                </Button>
+                <Button variant="outline" onClick={handleCopyReelLink} className="border-white/15 text-zinc-200 hover:bg-white/10 font-bold">
+                  <Share2 className="mr-1.5 h-4 w-4" /> Copy Recruiter Link
                 </Button>
               </div>
             )}

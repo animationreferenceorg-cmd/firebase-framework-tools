@@ -123,6 +123,12 @@ function toMillis(val) {
       ...(v.duration ? { duration: v.duration } : {}),
       ...(v.width ? { width: v.width } : {}),
       ...(v.height ? { height: v.height } : {}),
+      ...(v.shotSize ? { shotSize: v.shotSize } : {}),
+      ...(v.cameraAngle ? { cameraAngle: v.cameraAngle } : {}),
+      ...(v.cameraMovement ? { cameraMovement: v.cameraMovement } : {}),
+      ...(v.lighting ? { lighting: v.lighting } : {}),
+      ...(v.colorPalette ? { colorPalette: v.colorPalette } : {}),
+      ...(v.energyLevel ? { energyLevel: v.energyLevel } : {}),
       createdAt: (v.importSource === 'sakugabooru' || v.importSource)
         ? (toMillis(v.updatedAt) || toMillis(v.importedAt) || toMillis(v.createdAt) || Date.now())
         : (toMillis(v.createdAt) || toMillis(v.uploadedAt) || toMillis(v.updatedAt) || toMillis(v.importedAt) || null),
@@ -141,7 +147,22 @@ function toMillis(val) {
   const isAnime = v => v.source === 'sakugabooru' || (v.id && (v.id.startsWith('sakuga') || v.id.startsWith('saku_'))) || (v.videoUrl && v.videoUrl.includes('sakugabooru'));
   const specialList = videos.filter(isSpecial);
   const animeList = videos.filter(isAnime);
-  const regularList = videos.filter(v => !isAnime(v) && !isSpecial(v));
+  const regularAll = videos.filter(v => !isAnime(v) && !isSpecial(v));
+  // Interleave newly-imported cinema verb clips with existing regular references so initial render stays balanced
+  const mcVerbs = regularAll.filter(v => v.id && v.id.startsWith('mc_verb_'));
+  const otherRegular = regularAll.filter(v => !(v.id && v.id.startsWith('mc_verb_')));
+  const regularList = [];
+  let mcIdx = 0, orIdx = 0;
+  while (regularList.length < 60 && (orIdx < otherRegular.length || mcIdx < mcVerbs.length)) {
+    // At most 1 cinema verb clip per 4 regular slots (capped at 10 in the initial 60)
+    if (mcIdx < Math.min(10, mcVerbs.length) && regularList.length % 4 === 0) {
+      regularList.push(mcVerbs[mcIdx++]);
+    } else if (orIdx < otherRegular.length) {
+      regularList.push(otherRegular[orIdx++]);
+    } else if (mcIdx < mcVerbs.length) {
+      regularList.push(mcVerbs[mcIdx++]);
+    }
+  }
   const initialVideos = [];
   let r = 0, a = 0, s = 0;
   while (initialVideos.length < 60 && (r < regularList.length || a < animeList.length || s < specialList.length)) {

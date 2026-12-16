@@ -99,7 +99,7 @@ export function LayoutClient({ children }: { children: React.ReactNode }) {
             {isMoodboardPage && (
                 <style dangerouslySetInnerHTML={{ __html: '/* Completely hide collapsed sidebar on moodboard workspace */ [data-state="collapsed"] { --sidebar-width-icon: 0px !important; width: 0px !important; border-right-width: 0px !important; overflow: hidden !important; }' }} />
             )}
-            <SidebarProvider>
+            <SidebarProvider defaultOpen={false}>
                 <Sidebar>
                     <SidebarHeader>
                         <div className="px-6 pt-6">

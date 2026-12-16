@@ -46,7 +46,7 @@ const HOST_DATA: Record<
     versions: 'Maya 2020 – 2026 · Win & macOS',
     accentBadge: 'border-cyan-400/35 bg-cyan-500/15 text-cyan-200',
     buttonGradient: 'from-cyan-500 to-violet-600 hover:from-cyan-400 hover:to-violet-500',
-    image: '/images/plugins/maya-studio-preview.jpg',
+    image: '/images/plugins/maya-studio-preview.jpg?v=3',
     downloadUrl: '/downloads/animref_maya_plugin.zip',
     zipName: 'animref_maya_plugin.zip',
     tagline:
@@ -71,7 +71,7 @@ const HOST_DATA: Record<
     versions: 'Blender 3.6 – 5.1+ · Extensions & Add-ons',
     accentBadge: 'border-orange-400/35 bg-orange-500/15 text-orange-200',
     buttonGradient: 'from-orange-500 to-violet-600 hover:from-orange-400 hover:to-violet-500',
-    image: '/images/plugins/blender-studio-preview.jpg',
+    image: '/images/plugins/blender-studio-preview.jpg?v=3',
     downloadUrl: '/downloads/animref_blender_addon.zip',
     zipName: 'animref_blender_addon.zip',
     tagline:

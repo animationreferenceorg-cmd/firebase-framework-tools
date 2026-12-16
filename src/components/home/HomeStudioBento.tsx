@@ -355,7 +355,7 @@ export function HomeStudioBento({ videos, onSelectPack, onOpenPricing }: HomeStu
             <div className="relative z-10 grid grid-cols-2 gap-2.5">
               <Link href="/tools" className="group relative overflow-hidden rounded-xl border border-white/12 bg-black/50 aspect-[16/9]">
                 <img
-                  src="/images/plugins/maya-studio-preview.jpg"
+                  src="/images/plugins/maya-studio-preview.jpg?v=3"
                   alt="AnimRef Studio for Maya"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
@@ -365,7 +365,7 @@ export function HomeStudioBento({ videos, onSelectPack, onOpenPricing }: HomeStu
               </Link>
               <Link href="/tools" className="group relative overflow-hidden rounded-xl border border-white/12 bg-black/50 aspect-[16/9]">
                 <img
-                  src="/images/plugins/blender-studio-preview.jpg"
+                  src="/images/plugins/blender-studio-preview.jpg?v=3"
                   alt="AnimRef Studio for Blender"
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />

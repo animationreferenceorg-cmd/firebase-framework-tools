@@ -9,6 +9,9 @@ const nextConfig = {
       './integrations/animref-blender/animref_blender_addon/*.py',
       './integrations/animref-blender/animref_blender_addon/blender_manifest.toml',
     ],
+    '/downloads/[filename]': [
+      './public/downloads/*.zip',
+    ],
   },
   async headers() {
     return [

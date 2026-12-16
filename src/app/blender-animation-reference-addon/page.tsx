@@ -114,7 +114,7 @@ export default function BlenderAddonSeoPage() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-black aspect-video shadow-2xl">
               <img
-                src="/images/plugins/blender-studio-preview.jpg"
+                src="/images/plugins/blender-studio-preview.jpg?v=3"
                 alt="AnimRef Studio Companion Window and N-panel inside Blender"
                 className="h-full w-full object-cover"
               />

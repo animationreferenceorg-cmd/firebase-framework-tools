@@ -9,6 +9,7 @@
     "prebuild": "node scripts/export-videos-snapshot.cjs",
     "export:videos": "node scripts/export-videos-snapshot.cjs",
     "build": "node --max-old-space-size=4096 node_modules/next/dist/bin/next build",
+    "postbuild": "node scripts/copy-standalone-public.cjs",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

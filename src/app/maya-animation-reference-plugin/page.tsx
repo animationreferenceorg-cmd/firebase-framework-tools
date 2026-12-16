@@ -116,7 +116,7 @@ export default function MayaPluginSeoPage() {
           <div className="lg:col-span-6">
             <div className="overflow-hidden rounded-2xl border border-white/15 bg-black aspect-video shadow-2xl">
               <img
-                src="/images/plugins/maya-studio-preview.jpg"
+                src="/images/plugins/maya-studio-preview.jpg?v=3"
                 alt="AnimRef Studio docked inside Autodesk Maya viewport"
                 className="h-full w-full object-cover"
               />

@@ -1544,7 +1544,7 @@ class VideoPlayerWidget(QtWidgets.QFrame):
         if is_local:
             qurl = QtCore.QUrl.fromLocalFile(media_source)
         else:
-            qurl = QtCore.QUrl(media_source)
+            qurl = QtCore.QUrl(_LocalMediaProxy.wrap(media_source))
 
         if QT_MULTIMEDIA_AVAILABLE == 6:
             self.player.setSource(qurl)
@@ -2205,6 +2205,90 @@ class HoverOverlayFrame(QtWidgets.QFrame):
         super(HoverOverlayFrame, self).mouseDoubleClickEvent(event)
 
 
+class _LocalMediaProxy(object):
+    """Tiny localhost HTTP proxy adding Referer: https://animationreference.org/ + Range support so Qt QMediaPlayer plays Bunny CDN videos cleanly."""
+    _port = None
+    _lock = threading.Lock()
+
+    @classmethod
+    def _ensure_started(cls):
+        if cls._port is not None:
+            return cls._port
+        with cls._lock:
+            if cls._port is not None:
+                return cls._port
+            try:
+                import http.server as _hs
+                import urllib.parse as _up
+                import urllib.request as _ur
+
+                class _Handler(_hs.BaseHTTPRequestHandler):
+                    def log_message(self, fmt, *args):
+                        return
+
+                    def do_GET(self):
+                        qs = _up.parse_qs(_up.urlparse(self.path).query)
+                        target = (qs.get("url") or [""])[0].strip()
+                        if not target.startswith(("http://", "https://")):
+                            self.send_error(400)
+                            return
+                        try:
+                            hdrs = {
+                                "Referer": "https://animationreference.org/",
+                                "Origin": "https://animationreference.org",
+                                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                            }
+                            rng = self.headers.get("Range")
+                            if rng:
+                                hdrs["Range"] = rng
+                            req = _ur.Request(target, headers=hdrs)
+                            with _ur.urlopen(req, timeout=20) as resp:
+                                self.send_response(getattr(resp, "status", 200) or 200)
+                                for h in ("Content-Type", "Content-Length", "Content-Range", "Accept-Ranges"):
+                                    val = resp.headers.get(h)
+                                    if val:
+                                        self.send_header(h, val)
+                                if not resp.headers.get("Accept-Ranges"):
+                                    self.send_header("Accept-Ranges", "bytes")
+                                self.end_headers()
+                                while True:
+                                    chunk = resp.read(65536)
+                                    if not chunk:
+                                        break
+                                    try:
+                                        self.wfile.write(chunk)
+                                    except Exception:
+                                        break
+                        except Exception:
+                            try:
+                                self.send_error(502)
+                            except Exception:
+                                pass
+
+                srv = _hs.ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+                cls._port = srv.server_address[1]
+                t = threading.Thread(target=srv.serve_forever, daemon=True)
+                t.start()
+            except Exception:
+                cls._port = 0
+        return cls._port
+
+    @classmethod
+    def wrap(cls, url):
+        if not url or not isinstance(url, str):
+            return url
+        if not url.startswith(("http://", "https://")):
+            return url
+        if "127.0.0.1" in url or "localhost" in url:
+            return url
+        if "b-cdn.net" in url or "sakugabooru.com" in url or url.lower().endswith((".mp4", ".webm", ".m3u8")):
+            port = cls._ensure_started()
+            if port:
+                import urllib.parse as _up
+                return "http://127.0.0.1:{}/media?url={}".format(port, _up.quote(url, safe=""))
+        return url
+
+
 class _CardHoverPreviewEngine(QtCore.QObject):
     """Single shared muted QMediaPlayer so hovering a card plays video inline without overhead."""
     _instance = None
@@ -2315,7 +2399,7 @@ class _CardHoverPreviewEngine(QtCore.QObject):
             self._video_widget.show()
             if hasattr(card, "hover_overlay") and card.hover_overlay:
                 card.hover_overlay.raise_()
-            qurl = QtCore.QUrl.fromLocalFile(media_source) if is_local else QtCore.QUrl(media_source)
+            qurl = QtCore.QUrl.fromLocalFile(media_source) if is_local else QtCore.QUrl(_LocalMediaProxy.wrap(media_source))
             if QT_MULTIMEDIA_AVAILABLE == 6:
                 self._player.setSource(qurl)
             elif QMediaContent is not None:
@@ -3181,6 +3265,14 @@ class DualCompareWidget(QtWidgets.QFrame):
     def _set_player_source(self, player, qurl):
         if not player:
             return
+        try:
+            if qurl is not None and not qurl.isLocalFile():
+                raw = qurl.toString()
+                wrapped = _LocalMediaProxy.wrap(raw)
+                if wrapped != raw:
+                    qurl = QtCore.QUrl(wrapped)
+        except Exception:
+            pass
         if QT_MULTIMEDIA_AVAILABLE == 6:
             player.setSource(qurl)
         else:

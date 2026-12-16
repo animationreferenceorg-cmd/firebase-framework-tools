@@ -108,6 +108,10 @@ def _deobfuscate_str(value):
         return value
 
 
+def _get_shared_session_file():
+    return os.path.join(os.path.expanduser("~"), ".animref_studio_session.json")
+
+
 def load_cached_auth():
     auth_file = get_auth_file()
     if os.path.isfile(auth_file):
@@ -119,9 +123,28 @@ def load_cached_auth():
                     data["idToken"] = _deobfuscate_str(data["idToken"])
                 if "refreshToken" in data and isinstance(data["refreshToken"], str):
                     data["refreshToken"] = _deobfuscate_str(data["refreshToken"])
-                return data
+                if data.get("idToken") or data.get("refreshToken"):
+                    return data
         except Exception:
-            return None
+            pass
+
+    # Cross-app shared session (~/.animref_studio_session.json) written by Blender or Maya
+    sp = _get_shared_session_file()
+    if os.path.isfile(sp):
+        try:
+            with open(sp, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                shared_key = b"AnimRefCrossAppSession2026"
+                for k in ("idToken", "refreshToken", "firebaseApiKey"):
+                    val = data.get(k)
+                    if isinstance(val, str) and val.startswith("xobf1:"):
+                        raw = base64.urlsafe_b64decode(val[6:].encode("ascii"))
+                        data[k] = bytes(b ^ shared_key[i % len(shared_key)] for i, b in enumerate(raw)).decode("utf-8", errors="replace")
+                if data.get("idToken") or data.get("refreshToken"):
+                    return data
+        except Exception:
+            pass
     return None
 
 
@@ -129,6 +152,7 @@ def save_cached_auth(data):
     auth_file = get_auth_file()
     try:
         disk_copy = dict(data or {})
+        shared_copy = dict(data or {})
         if disk_copy.get("idToken"):
             disk_copy["idToken"] = _obfuscate_str(disk_copy["idToken"])
         if disk_copy.get("refreshToken"):
@@ -136,6 +160,18 @@ def save_cached_auth(data):
         os.makedirs(os.path.dirname(auth_file), exist_ok=True)
         with open(auth_file, "w", encoding="utf-8") as f:
             json.dump(disk_copy, f, indent=2)
+
+        # Persist cross-app shared session so Blender & Maya connect automatically
+        shared_key = b"AnimRefCrossAppSession2026"
+        for k in ("idToken", "refreshToken", "firebaseApiKey"):
+            if shared_copy.get(k):
+                raw = str(shared_copy[k]).encode("utf-8")
+                xored = bytes(b ^ shared_key[i % len(shared_key)] for i, b in enumerate(raw))
+                shared_copy[k] = "xobf1:" + base64.urlsafe_b64encode(xored).decode("ascii")
+        sp = _get_shared_session_file()
+        with open(sp + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(shared_copy, f, indent=2)
+        os.replace(sp + ".tmp", sp)
     except Exception:
         pass
 

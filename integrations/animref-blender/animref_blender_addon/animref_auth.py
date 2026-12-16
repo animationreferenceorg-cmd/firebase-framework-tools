@@ -81,8 +81,43 @@ def _deobfuscate(stored: str) -> str:
     return plain.decode("utf-8", errors="replace")
 
 
+def get_shared_session_path() -> str:
+    return os.path.join(os.path.expanduser("~"), ".animref_studio_session.json")
+
+
+def _try_load_maya_auth() -> dict | None:
+    """Read existing Maya AnimRef auth.json so users signed into Maya connect automatically in Blender."""
+    home = os.path.expanduser("~")
+    maya_key = b"AnimoAnimRefStudioKey2026"
+    candidates = [
+        os.path.join(home, "OneDrive", "Documents", "maya", "Animo_Prefs", "animref_cache", "auth.json"),
+        os.path.join(home, "Documents", "maya", "Animo_Prefs", "animref_cache", "auth.json"),
+        os.path.join(home, "maya", "Animo_Prefs", "animref_cache", "auth.json"),
+    ]
+    for path in candidates:
+        if not os.path.isfile(path):
+            continue
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if not isinstance(data, dict):
+                continue
+            out = dict(data)
+            for k in ("idToken", "refreshToken", "firebaseApiKey"):
+                val = out.get(k)
+                if isinstance(val, str) and val.startswith("obf1:"):
+                    raw = base64.urlsafe_b64decode(val[5:].encode("ascii"))
+                    out[k] = bytes(b ^ maya_key[i % len(maya_key)] for i, b in enumerate(raw)).decode("utf-8", errors="replace")
+            if out.get("idToken") or out.get("refreshToken"):
+                return out
+        except Exception:
+            continue
+    return None
+
+
 def save_auth_state(state: dict) -> None:
     payload = dict(state or {})
+    shared_payload = dict(payload)
     for secret_key in ("idToken", "refreshToken", "firebaseApiKey"):
         if payload.get(secret_key):
             payload[secret_key] = _obfuscate(str(payload[secret_key]))
@@ -93,31 +128,73 @@ def save_auth_state(state: dict) -> None:
         json.dump(payload, f, indent=2)
     os.replace(tmp, path)
 
+    # Also persist cross-app shared session so Maya & Blender stay signed in together
+    try:
+        shared_key = b"AnimRefCrossAppSession2026"
+        for secret_key in ("idToken", "refreshToken", "firebaseApiKey"):
+            if shared_payload.get(secret_key):
+                raw = str(shared_payload[secret_key]).encode("utf-8")
+                xored = bytes(b ^ shared_key[i % len(shared_key)] for i, b in enumerate(raw))
+                shared_payload[secret_key] = "xobf1:" + base64.urlsafe_b64encode(xored).decode("ascii")
+        sp = get_shared_session_path()
+        with open(sp + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(shared_payload, f, indent=2)
+        os.replace(sp + ".tmp", sp)
+    except Exception:
+        pass
+
 
 def load_auth_state() -> dict | None:
     path = get_auth_file_path()
-    if not os.path.isfile(path):
-        return None
-    try:
-        with open(path, "r", encoding="utf-8") as f:
-            data = json.load(f)
-        if not isinstance(data, dict):
-            return None
-        for secret_key in ("idToken", "refreshToken", "firebaseApiKey"):
-            if data.get(secret_key):
-                data[secret_key] = _deobfuscate(str(data[secret_key]))
-        return data
-    except Exception:
-        return None
+    if os.path.isfile(path):
+        try:
+            with open(path, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                for secret_key in ("idToken", "refreshToken", "firebaseApiKey"):
+                    if data.get(secret_key):
+                        data[secret_key] = _deobfuscate(str(data[secret_key]))
+                if data.get("idToken") or data.get("refreshToken"):
+                    return data
+        except Exception:
+            pass
+
+    # Fallback 1: Shared cross-app session (~/.animref_studio_session.json)
+    sp = get_shared_session_path()
+    if os.path.isfile(sp):
+        try:
+            with open(sp, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                shared_key = b"AnimRefCrossAppSession2026"
+                for secret_key in ("idToken", "refreshToken", "firebaseApiKey"):
+                    val = data.get(secret_key)
+                    if isinstance(val, str) and val.startswith("xobf1:"):
+                        raw = base64.urlsafe_b64decode(val[6:].encode("ascii"))
+                        data[secret_key] = bytes(b ^ shared_key[i % len(shared_key)] for i, b in enumerate(raw)).decode("utf-8", errors="replace")
+                if data.get("idToken") or data.get("refreshToken"):
+                    return data
+        except Exception:
+            pass
+
+    # Fallback 2: Existing Maya AnimRef session
+    maya_state = _try_load_maya_auth()
+    if maya_state:
+        try:
+            save_auth_state(maya_state)
+        except Exception:
+            pass
+        return maya_state
+    return None
 
 
 def sign_out() -> None:
-    path = get_auth_file_path()
-    if os.path.isfile(path):
-        try:
-            os.remove(path)
-        except Exception:
-            pass
+    for p in (get_auth_file_path(), get_shared_session_path()):
+        if os.path.isfile(p):
+            try:
+                os.remove(p)
+            except Exception:
+                pass
 
 
 def is_signed_in() -> bool:

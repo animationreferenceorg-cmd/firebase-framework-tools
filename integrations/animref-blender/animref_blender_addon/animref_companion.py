@@ -640,12 +640,22 @@ async function api(path, opts = {}) {
   return data;
 }
 
+function proxyMediaUrl(u) {
+  if (!u || typeof u !== 'string') return '';
+  if (!u.startsWith('http://') && !u.startsWith('https://')) return u;
+  // Bunny CDN & protected video hosts require Referer: https://animationreference.org/
+  if (u.includes('b-cdn.net') || u.includes('sakugabooru.com') || /\.(mp4|webm|m3u8)(\?|$)/i.test(u)) {
+    return '/api/media-proxy?url=' + encodeURIComponent(u);
+  }
+  return u;
+}
+
 function previewUrl(v) {
   let u = v.videoUrl || v.mediaUrl || '';
   if (u.includes('b-cdn.net')) {
     u = u.replace('playlist.m3u8', 'play_480p.mp4').replace('play_1080p.mp4', 'play_480p.mp4').replace('play_720p.mp4', 'play_480p.mp4');
   }
-  return u;
+  return proxyMediaUrl(u);
 }
 
 async function startBrowserSignIn() {
@@ -796,9 +806,10 @@ function renderGrid() {
   state.items.forEach((item, idx) => {
     const card = document.createElement('div');
     card.className = 'card';
-    const thumb = item.thumbnailUrl || item.posterUrl || '';
+    const thumb = proxyMediaUrl(item.thumbnailUrl || item.posterUrl || '');
     const vUrl = previewUrl(item);
-    const isVideo = vUrl && !/\.(png|jpg|jpeg|webp|gif)(\?|$)/i.test(vUrl);
+    const rawCheck = (item.videoUrl || item.mediaUrl || '');
+    const isVideo = Boolean(vUrl) && !/\.(png|jpg|jpeg|webp|gif)(\?|$)/i.test(rawCheck);
     const ratio = RATIOS[idx % RATIOS.length];
     card.innerHTML = `
       <div class="card-media" style="aspect-ratio: 1 / ${ratio};">
@@ -871,7 +882,8 @@ function openStudio(item) {
   const vEl = document.getElementById('studioVideo');
   const iEl = document.getElementById('studioImg');
   const vUrl = previewUrl(item);
-  if (vUrl && !/\.(png|jpg|jpeg|webp|gif)(\?|$)/i.test(vUrl)) {
+  const rawCheck = (item.videoUrl || item.mediaUrl || '');
+  if (vUrl && !/\.(png|jpg|jpeg|webp|gif)(\?|$)/i.test(rawCheck)) {
     iEl.style.display = 'none';
     vEl.style.display = 'block';
     vEl.src = vUrl;
@@ -882,7 +894,7 @@ function openStudio(item) {
     vEl.pause();
     vEl.style.display = 'none';
     iEl.style.display = 'block';
-    iEl.src = item.thumbnailUrl || vUrl || '';
+    iEl.src = proxyMediaUrl(item.thumbnailUrl || '') || vUrl || '';
   }
 }
 
@@ -1214,6 +1226,52 @@ class _StudioHandler(http.server.BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(raw)))
             self.end_headers()
             self.wfile.write(raw)
+            return
+
+        if parsed.path == "/api/media-proxy":
+            qs = urllib.parse.parse_qs(parsed.query)
+            target = (qs.get("url") or [""])[0].strip()
+            if not target.startswith(("http://", "https://")):
+                self.send_error(400, "Invalid media URL")
+                return
+            try:
+                headers = {
+                    "Referer": "https://animationreference.org/",
+                    "Origin": "https://animationreference.org",
+                    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+                }
+                rng = self.headers.get("Range")
+                if rng:
+                    headers["Range"] = rng
+                req = urllib.request.Request(target, headers=headers)
+                with urllib.request.urlopen(req, timeout=20) as resp:
+                    status = getattr(resp, "status", 200) or 200
+                    self.send_response(status)
+                    for h in ("Content-Type", "Content-Length", "Content-Range", "Accept-Ranges", "Cache-Control"):
+                        val = resp.headers.get(h)
+                        if val:
+                            self.send_header(h, val)
+                    if not resp.headers.get("Accept-Ranges"):
+                        self.send_header("Accept-Ranges", "bytes")
+                    self.end_headers()
+                    while True:
+                        chunk = resp.read(65536)
+                        if not chunk:
+                            break
+                        try:
+                            self.wfile.write(chunk)
+                        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
+                            break
+            except urllib.error.HTTPError as he:
+                try:
+                    self.send_error(he.code, str(he.reason))
+                except Exception:
+                    pass
+            except Exception:
+                try:
+                    self.send_error(502, "Media proxy error")
+                except Exception:
+                    pass
             return
 
         if parsed.path == "/api/updates/status":

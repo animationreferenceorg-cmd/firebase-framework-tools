@@ -379,6 +379,13 @@ export function ToolsPageClient() {
                   </span>
                 </div>
 
+                <Link
+                  href={isMaya ? '/maya-animation-reference-plugin' : '/blender-animation-reference-addon'}
+                  className="inline-flex text-sm font-semibold text-violet-300 underline underline-offset-4 hover:text-violet-200"
+                >
+                  {isMaya ? 'Maya plugin setup and features' : 'Blender add-on setup and features'}
+                </Link>
+
                 <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#09090e] aspect-video shadow-lg">
                   <img src={host.image} alt={host.name} className="h-full w-full object-cover" />
                 </div>

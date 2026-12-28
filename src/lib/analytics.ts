@@ -14,6 +14,8 @@ export const ANALYTICS_EVENTS = [
   'template_selected',
   'compare_opened',
   'playblast_loaded',
+  'local_video_loaded',
+  'local_first_frame_step',
   'contact_sheet_generated',
   'drawover_saved',
   'export_completed',

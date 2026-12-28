@@ -198,7 +198,7 @@ export function InteractivePlayerShowcase() {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Don't intercept if user is typing in an input
-      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
+      if (e.defaultPrevented || (e.target instanceof Element && e.target.closest('#local-video-study, input, textarea, select, [contenteditable], button, a'))) return;
 
       if (e.code === 'Space') {
         e.preventDefault();

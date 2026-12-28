@@ -20,11 +20,12 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { HeroBackgroundVideo } from '@/components/landing/HeroBackgroundVideo';
+import { LocalVideoStudy } from '@/components/landing/LocalVideoStudy';
 import { InteractivePlayerShowcase } from '@/components/landing/InteractivePlayerShowcase';
 
 export const metadata: Metadata = {
   title: 'Frame by Frame Video Player Online',
-  description: 'Precision frame-by-frame video player online for 2D, 3D, and game animators. Step frames at 24/30/60 FPS, set AB loops, and compare playblasts side-by-side.',
+  description: 'Free frame-by-frame video player for animators. Open your own video without uploading, study at 24/25/30/60 FPS, or browse motion references.',
   keywords: [
     'frame by frame video player',
     'frame by frame video player online',
@@ -110,8 +111,8 @@ const FAQS = [
     a: 'Yes! While standard web players force 30 or 60 FPS timestamps, Animation Reference natively tracks 24 FPS timecodes, enabling animators to read traditional film exposures, 1s and 2s, and exact frame counts.',
   },
   {
-    q: 'Can I upload my own videos to analyze frame by frame?',
-    a: 'Yes. You can upload your own motion reference, rehearsal videos, or 3D Maya/Blender playblasts to your private boards or community showcase to analyze them with full frame-stepping and looping tools.',
+    q: 'Can I study my own video without uploading it?',
+    a: 'Yes. Open a browser-compatible video from your device in the free local player. You can scrub, slow down and step at a selected study rate without signing in or uploading. Public contributions and private hosted Pro boards are separate actions.',
   },
   {
     q: 'Can I compare my animation playblast side-by-side with reference?',
@@ -186,7 +187,7 @@ export default function FrameByFramePlayerPage() {
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-6">
           <Button asChild size="lg" className="h-14 px-8 rounded-2xl text-base font-bold bg-gradient-to-r from-purple-600 via-purple-500 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-[0_0_35px_rgba(147,51,234,0.5)] border border-purple-400/30 transition-all hover:scale-105">
-            <Link href="/home">
+            <Link href="#local-video-study">
               Open Video Player Free <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
@@ -204,6 +205,8 @@ export default function FrameByFramePlayerPage() {
           <span className="flex items-center gap-1.5"><Check className="h-4 w-4 text-emerald-400" /> No software download required</span>
         </div>
       </section>
+
+      <LocalVideoStudy />
 
       {/* Interactive Showcase */}
       <section className="relative px-4 md:px-8 max-w-6xl mx-auto mb-20 z-10">
